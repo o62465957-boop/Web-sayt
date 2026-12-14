@@ -1,0 +1,90 @@
+@import "tailwindcss";
+@import "@fontsource/manrope/400.css";
+@import "@fontsource/manrope/500.css";
+@import "@fontsource/manrope/600.css";
+@import "@fontsource/manrope/700.css";
+@import "@fontsource/manrope/800.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --peak-bg: #EAF1F6;
+  --peak-surface: #FFFFFF;
+  --peak-surface-muted: #F3F8FB;
+  --peak-border: #D6E4EE;
+  --peak-ink: #0E2433;
+  --peak-mute: #5B7183;
+  --peak-navy: #0B3C5D;
+  --peak-ice: #4FC3F7;
+  --peak-accent: #1B87C4;
+  color-scheme: light;
+}
+
+.dark {
+  --peak-bg: #07151F;
+  --peak-surface: #0E2535;
+  --peak-surface-muted: #0A1D2B;
+  --peak-border: #1C3D53;
+  --peak-ink: #E8F1F7;
+  --peak-mute: #92AAB9;
+  --peak-navy: #4FC3F7;
+  --peak-ice: #4FC3F7;
+  --peak-accent: #4FC3F7;
+  color-scheme: dark;
+}
+
+html,
+body {
+  background-color: var(--peak-bg);
+  color: var(--peak-ink);
+  font-family: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 2px solid #4FC3F7;
+  outline-offset: 2px;
+}
+
+@keyframes liveFlash {
+  0% {
+    box-shadow: 0 0 0 2px rgba(79, 195, 247, 0.65);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(79, 195, 247, 0);
+  }
+}
+
+.live-flash {
+  animation: liveFlash 1.4s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+@media print {
+  aside,
+  header,
+  nav,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+}

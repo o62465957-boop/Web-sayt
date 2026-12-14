@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PEAK FACTORY OS</title>
+<meta name="description" content="PEAK ichimlik zavodi uchun ERP va MES: moliya, ishlab chiqarish, sifat, buxgalteriya, kadrlar, vazifalar.">
+<meta name="theme-color" content="#0B3C5D">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%230B3C5D'/%3E%3Cpath d='M7 29 17 12l5 8 3-4 8 13z' fill='%234FC3F7'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<script>
+(function(){try{var p=JSON.parse(localStorage.getItem("peak-factory-os-web-v1")||"null"),t=p&&p.prefs&&p.prefs.theme;
+if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t;
+if(p&&p.prefs&&p.prefs.lang!=null)document.documentElement.lang=["uz","en","ru"][p.prefs.lang]||"uz"}catch(e){}})();
+</script>
+<style>
+:root{
+  --bg:#EAF1F6;--surface:#FFFFFF;--surface2:#F3F8FB;--border:#D6E4EE;--ink:#0E2433;--mute:#5F7587;
+  --navy:#0B3C5D;--brand:#0B3C5D;--on-brand:#FFFFFF;--ice:#4FC3F7;--chart:#1B87C4;
+  --ok:#1E9E6A;--warn:#B87200;--bad:#D6453D;
+  --ok-bg:rgba(30,158,106,.12);--warn-bg:rgba(201,127,0,.13);--bad-bg:rgba(214,69,61,.12);--info-bg:rgba(27,135,196,.12);
+  --side:linear-gradient(185deg,#0D4468 0%,#0B3C5D 45%,#082B42 100%);
+  --shadow:0 1px 2px rgba(11,60,93,.05),0 10px 28px -12px rgba(11,60,93,.16);
+  --ring:0 0 0 3px rgba(79,195,247,.45);
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --bg:#06141E;--surface:#0E2737;--surface2:#0A202E;--border:#1E3F54;--ink:#E8F1F7;--mute:#8FA8BA;
+  --navy:#4FC3F7;--brand:#4FC3F7;--on-brand:#06202F;--chart:#4FC3F7;
+  --ok:#34C78A;--warn:#F0A830;--bad:#F0645C;
+  --ok-bg:rgba(52,199,138,.14);--warn-bg:rgba(240,168,48,.14);--bad-bg:rgba(240,100,92,.14);--info-bg:rgba(79,195,247,.14);
+  --side:linear-gradient(185deg,#0A2535 0%,#081B28 55%,#051019 100%);
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 28px -12px rgba(0,0,0,.5);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Manrope,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+h1,h2,h3{margin:0;line-height:1.2;letter-spacing:-.01em}
+a{color:var(--brand)}
+.ic{flex:none;display:block}
+.nw{white-space:nowrap}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+:focus-visible{outline:none;box-shadow:var(--ring);border-radius:8px}
+
+/* ---------- controls ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:38px;padding:0 16px;border-radius:10px;font-weight:700;font-size:14px;background:var(--brand);color:var(--on-brand);transition:filter .15s,transform .05s,background .15s;white-space:nowrap}
+.btn:hover{filter:brightness(1.1)}.btn:active{transform:translateY(1px)}
+.btn.g{background:var(--surface2);color:var(--ink);box-shadow:inset 0 0 0 1px var(--border)}
+.btn.g:hover{background:var(--border);filter:none}
+.btn.b{background:var(--bad-bg);color:var(--bad)}
+.btn.sm{min-height:32px;padding:0 11px;font-size:13px;border-radius:8px}
+.btn:disabled{opacity:.4;cursor:not-allowed;filter:none}
+.btn.wide{width:100%}
+.in{min-height:38px;padding:0 11px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--ink);font:inherit;max-width:100%}
+textarea.in{padding:9px 11px;width:100%;resize:vertical;min-height:70px}
+.in:focus{outline:none;box-shadow:var(--ring);border-color:var(--ice)}
+.in:disabled{opacity:.55;background:var(--surface2)}
+input[type=number].in{width:112px}
+input[type=range]{width:100%;accent-color:var(--chart);height:28px}
+select.in{padding-right:28px}
+.fld{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:600;color:var(--mute);min-width:0}
+.fld .in{font-weight:500;color:var(--ink)}
+.ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.seg{display:inline-flex;padding:3px;border-radius:11px;background:var(--surface2);box-shadow:inset 0 0 0 1px var(--border);gap:2px}
+.seg button{padding:5px 12px;border-radius:8px;font-weight:700;font-size:13px;color:var(--mute)}
+.seg button.on{background:var(--brand);color:var(--on-brand)}
+.seg.lg button{padding:7px 16px;font-size:14px}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:2px 10px;border-radius:99px;font-size:12.5px;font-weight:700;background:var(--info-bg);color:var(--chart);white-space:nowrap}
+.pill.ok{background:var(--ok-bg);color:var(--ok)}.pill.warn{background:var(--warn-bg);color:var(--warn)}.pill.bad{background:var(--bad-bg);color:var(--bad)}.pill.mute{background:var(--surface2);color:var(--mute);box-shadow:inset 0 0 0 1px var(--border)}
+
+/* ---------- login ---------- */
+.login{min-height:100vh;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
+.l-art{position:relative;overflow:hidden;background:var(--side);color:#fff;padding:44px 52px;display:flex;flex-direction:column;justify-content:space-between;min-height:100%}
+.l-art svg.mt{position:absolute;left:0;right:0;bottom:0;width:100%;height:56%;pointer-events:none}
+.l-art>*{position:relative}
+.l-art h2{font-size:clamp(30px,3.6vw,46px);font-weight:800;line-height:1.08;letter-spacing:-.025em;max-width:13em;margin-top:18vh}
+.l-art p{color:#B9D3E4;max-width:30em;margin:16px 0 0;font-size:16px}
+.l-feat{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;max-width:34em}
+.l-feat span{padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.1);font-size:13px;font-weight:600;color:#DCEEF9;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.l-form{display:flex;flex-direction:column;justify-content:center;align-items:center;padding:32px 24px;position:relative}
+.l-top{position:absolute;top:18px;right:20px;display:flex;gap:8px;align-items:center}
+.l-card{width:100%;max-width:410px}
+.l-card h1{font-size:28px;font-weight:800;color:var(--brand)}
+.l-card .sub{color:var(--mute);margin:6px 0 22px}
+.l-card form{display:flex;flex-direction:column;gap:14px}
+.pw{position:relative}.pw .in{width:100%;padding-right:42px}.pw button{position:absolute;right:4px;top:3px;width:32px;height:32px;display:grid;place-items:center;color:var(--mute);border-radius:8px}
+.chk{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:600;cursor:pointer}.chk input{width:17px;height:17px;accent-color:var(--chart)}
+.err{display:flex;gap:8px;align-items:center;padding:9px 12px;border-radius:10px;background:var(--bad-bg);color:var(--bad);font-weight:700;font-size:14px}
+.demo-t{margin:26px 0 10px;font-size:13px;font-weight:700;color:var(--mute)}
+.demo{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.demo button{text-align:left;padding:9px 12px;border-radius:12px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--border);transition:box-shadow .15s,transform .05s}
+.demo button:hover{box-shadow:inset 0 0 0 1.5px var(--ice)}
+.demo b{display:block;font-size:13.5px}.demo small{color:var(--mute);font-size:12px}
+.logo{display:flex;align-items:center;gap:11px}
+.logo b{display:block;font-size:18px;font-weight:800;letter-spacing:.02em;line-height:1.05}
+.logo small{display:block;font-size:11.5px;opacity:.7;font-weight:600;letter-spacing:.14em}
+
+/* ---------- shell ---------- */
+.app{display:grid;grid-template-columns:262px minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;background:var(--side);color:#fff;padding:20px 14px 14px}
+.side .logo{padding:2px 8px 22px;color:#fff}
+.side nav{display:flex;flex-direction:column;gap:3px;overflow-y:auto;flex:1}
+.nav-i{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;color:#B9D3E4;font-weight:700;font-size:14.5px;text-align:left;transition:background .15s,color .15s}
+.nav-i:hover{background:rgba(255,255,255,.08);color:#fff}
+.nav-i.on{background:rgba(79,195,247,.18);color:#fff;box-shadow:inset 3px 0 0 var(--ice)}
+.nav-i .badge{margin-left:auto;min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:var(--bad);color:#fff;font-size:11.5px;display:grid;place-items:center}
+.side-u{margin-top:12px;padding:12px;border-radius:14px;background:rgba(255,255,255,.07)}
+.side-u .nm{font-weight:700;font-size:14px;line-height:1.25}.side-u .rl{font-size:12.5px;color:#9CBFD6}
+.side-u .ctl{margin-top:10px}
+.side-u .btn{background:rgba(255,255,255,.1);color:#fff;box-shadow:none;flex:1}
+.side-u .btn:hover{background:rgba(255,255,255,.18)}
+.av{width:36px;height:36px;border-radius:11px;background:var(--ice);color:#06202F;display:grid;place-items:center;font-weight:800;font-size:14px;flex:none}
+.main{min-width:0;display:flex;flex-direction:column}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 28px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.top h1{font-size:21px;font-weight:800;color:var(--brand)}
+.top .logo{display:none;color:var(--brand)}
+.icon-btn{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:var(--surface);box-shadow:inset 0 0 0 1px var(--border);color:var(--ink)}
+.icon-btn:hover{background:var(--surface2)}
+.page{width:100%;max-width:1160px;margin:0 auto;padding:24px 28px 80px}
+.ph{margin-bottom:18px}.ph p{margin:4px 0 0;color:var(--mute)}
+.bnav{display:none}
+
+/* ---------- cards & layout ---------- */
+.card{background:var(--surface);border-radius:16px;padding:18px;box-shadow:var(--shadow);border:1px solid var(--border);min-width:0}
+.card.flat{box-shadow:none}
+.card h2{font-size:16px;font-weight:800;margin-bottom:12px}
+.grid{display:grid;gap:14px;margin-bottom:14px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.stack>*+*{margin-top:14px}
+.kpi .lbl{color:var(--mute);font-size:13px;font-weight:600}
+.kpi .big{font-size:30px;font-weight:800;color:var(--brand);line-height:1.15;margin-top:4px;letter-spacing:-.02em}
+.kpi .unit{color:var(--mute);font-size:13px}
+.lbl{color:var(--mute);font-size:13px}
+.h2{font-size:17px;font-weight:800;margin:22px 0 10px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:7px 0}
+.row+.row{border-top:1px solid var(--border)}
+.note{font-size:13px;color:var(--mute);margin:12px 0 0}
+.banner{display:flex;gap:10px;align-items:center;padding:11px 14px;border-radius:12px;background:var(--info-bg);color:var(--chart);font-weight:600;font-size:14px;margin-bottom:14px}
+.banner.bad{background:var(--bad-bg);color:var(--bad)}.banner.warn{background:var(--warn-bg);color:var(--warn)}
+.tw{overflow-x:auto;margin:0 -4px;padding:0 4px}
+table{width:100%;border-collapse:collapse;min-width:520px}
+th,td{text-align:left;padding:10px 8px;font-size:14px;vertical-align:middle}
+th{color:var(--mute);font-weight:600;font-size:12.5px;border-bottom:1px solid var(--border)}
+tr+tr td{border-top:1px solid var(--border)}
+td.num,th.num{text-align:right}
+.bar{height:8px;border-radius:5px;background:var(--surface2);box-shadow:inset 0 0 0 1px var(--border);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--chart);border-radius:5px;transition:width .35s}
+.bar i.ok{background:var(--ok)}.bar i.warn{background:var(--warn)}.bar i.bad{background:var(--bad)}
+.chart{width:100%;height:auto;display:block;overflow:visible}
+.chart text{font-family:inherit}
+.chart .b{transform-box:fill-box;transform-origin:bottom;animation:grow .5s cubic-bezier(.2,.7,.2,1) both}
+@keyframes grow{from{transform:scaleY(0)}}
+.attn{display:flex;flex-wrap:wrap;gap:10px}
+.attn button{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;font-weight:700;font-size:14px;text-align:left}
+.attn button b{font-size:20px}
+.attn .warn{background:var(--warn-bg);color:var(--warn)}.attn .bad{background:var(--bad-bg);color:var(--bad)}.attn .ok{background:var(--ok-bg);color:var(--ok)}.attn .info{background:var(--info-bg);color:var(--chart)}
+.line-c{display:flex;gap:12px;align-items:center}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--mute);flex:none}
+.dot.on{background:var(--ok);box-shadow:0 0 0 4px var(--ok-bg);animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 7px transparent}}
+.tl{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;margin-top:5px}
+.tl i{height:11px;border-radius:4px;background:var(--surface2);box-shadow:inset 0 0 0 1px var(--border)}.tl i.on{background:var(--chart);box-shadow:none}
+.chk-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 0}
+.chk-row+.chk-row{border-top:1px solid var(--border)}
+.bom{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:12px}
+.bom div{padding:8px 11px;border-radius:10px;background:var(--surface2);box-shadow:inset 0 0 0 1px var(--border);font-size:13px}
+.bom div.short{background:var(--bad-bg);box-shadow:none;color:var(--bad)}
+.bom b{display:block;font-size:15px}
+.msg+.msg{margin-top:12px}
+.reply{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--surface2);box-shadow:inset 0 0 0 1px var(--border)}
+
+/* ---------- modal / toast / lock ---------- */
+.ov{position:fixed;inset:0;z-index:60;background:rgba(5,16,25,.55);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:18px;animation:fade .15s}
+@keyframes fade{from{opacity:0}}
+.md{background:var(--surface);border-radius:20px;width:100%;max-width:520px;max-height:calc(100vh - 36px);overflow:auto;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,.35);animation:pop .18s cubic-bezier(.2,.8,.2,1)}
+.md.wide{max-width:860px}
+@keyframes pop{from{transform:translateY(10px) scale(.98);opacity:0}}
+.md-h{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}
+.md-h h2{font-size:20px;font-weight:800;color:var(--brand)}
+.sec{padding:16px 0;border-top:1px solid var(--border)}.sec:first-of-type{border-top:0;padding-top:0}
+.sec h3{font-size:15px;font-weight:800;margin-bottom:10px}
+.f-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;align-items:end}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);z-index:90;background:var(--brand);color:var(--on-brand);padding:11px 18px;border-radius:12px;font-weight:700;font-size:14px;box-shadow:0 12px 32px rgba(0,0,0,.28);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:calc(100vw - 32px)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.lock{position:fixed;inset:0;z-index:80;background:var(--side);color:#fff;display:flex;align-items:center;justify-content:center;padding:20px}
+.lock .card{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14);color:#fff;max-width:380px;width:100%;text-align:center;backdrop-filter:blur(10px);padding:28px}
+.lock .in{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.2);text-align:center;width:100%}
+.lock .btn.g{background:rgba(255,255,255,.12);color:#fff;box-shadow:none}
+.lock p{color:#B9D3E4}
+.pin{font-size:26px;letter-spacing:.7em;padding-left:.7em!important;font-weight:800}
+
+/* ---------- responsive ---------- */
+@media (max-width:1000px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){
+  .login{grid-template-columns:1fr}.l-art{padding:26px 22px 120px;min-height:0}.l-art h2{margin-top:30px;font-size:28px}.l-art p,.l-feat{display:none}.l-art svg.mt{height:40%}
+  .l-top{position:static;align-self:flex-end;margin-bottom:18px}.l-form{padding:20px 18px 40px;justify-content:flex-start}.l-card{margin:0 auto}
+  .app{grid-template-columns:1fr}.side{display:none}
+  .top{padding:10px 16px}.top .logo{display:flex}.top h1{display:none}.top .logo b{font-size:16px}.top .logo small{display:none}
+  .page{padding:18px 16px 110px}
+  .bnav{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--surface);border-top:1px solid var(--border);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+  .bnav button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border-radius:10px;font-size:11px;font-weight:700;color:var(--mute);min-width:0}
+  .bnav button span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .bnav button.on{color:var(--brand);background:var(--info-bg)}
+  .toast{bottom:84px}
+}
+@media (max-width:640px){.g2,.g3,.g4{grid-template-columns:1fr}.g4.kp,.g2.kp{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi .big{font-size:24px}.demo{grid-template-columns:1fr}.card{padding:15px}
+  .md{padding:18px;border-radius:18px}input[type=number].in{width:96px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media print{.side,.top,.bnav,.toast,.btn,.seg{display:none!important}.app{display:block}body{background:#fff}.card{box-shadow:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="pkg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7AD6FB"/><stop offset="1" stop-color="#2AA6E0"/></linearGradient></defs></svg>
+<noscript><p style="padding:24px">PEAK FACTORY OS ishlashi uchun JavaScript kerak.</p></noscript>
+<div id="login" hidden></div>
+<div id="app" hidden></div>
+<div id="modal"></div>
+<div id="lock"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+"use strict";
+const D={
+home:["Umumiy","Overview","Обзор"],finance:["Moliya","Finance","Финансы"],growth:["Oʻsish","Growth","Рост"],factory:["Zavod","Factory","Завод"],quality:["Sifat","Quality","Качество"],tasks:["Vazifalar","Tasks","Задачи"],ideas:["Gʻoya va xavf","Ideas and risks","Идеи и риски"],
+sc0:["Pessimistik","Pessimistic","Пессимистичный"],sc1:["Bazaviy","Base","Базовый"],sc2:["Optimistik","Optimistic","Оптимистичный"],
+rev:["Tushum","Revenue","Выручка"],op:["Operatsion natija","Operating result","Операционный результат"],be:["Rentabellik nuqtasi","Break-even","Безубыточность"],pay:["Qoplash muddati","Payback","Окупаемость"],mo:["oy","months","мес."],bn:["mlrd soʻm","bn UZS","млрд сум"],mu:["mln dona","m units","млн шт."],
+y1:["1-yil","Year 1","1-й год"],y2:["2-yil","Year 2","2-й год"],y3:["3-yil","Year 3","3-й год"],
+price:["Narx (soʻm/dona)","Price (UZS/unit)","Цена (сум/шт.)"],vol:["1-yil sotuv (mln dona)","Year-1 sales (m units)","Продажи 1-го года (млн шт.)"],lz:["Zarar zonasi","Loss zone","Зона убытка"],pz:["Foyda zonasi","Profit zone","Зона прибыли"],
+rl:["Tushum","Revenue","Выручка"],cl:["Xarajat","Cost","Затраты"],bud:["Marketing byudjeti (1-yil)","Marketing budget (year 1)","Маркетинговый бюджет (1-й год)"],
+b0:["Raqamli va blogerlar","Digital and bloggers","Цифровой маркетинг и блогеры"],b1:["Savdo nuqtalarida","In-store","В точках продаж"],b2:["Reklama","Advertising","Реклама"],b3:["Tadbirlar","Events","Мероприятия"],b4:["PR va kontent","PR and content","PR и контент"],b5:["Tadqiqot, zaxira","Research, reserve","Исследования, резерв"],
+qs:["Chorak sotuvi (mln dona)","Quarterly sales (m units)","Продажи по кварталам (млн шт.)"],outl:["Savdo nuqtalari (kumulyativ)","Outlets (cumulative)","Торговые точки (накопительно)"],
+kpi:["KPI kuzatuvi: haqiqiy natijani kiriting","KPI tracker: enter actual results","KPI: введите фактические значения"],tgt:["Maqsad","Target","Цель"],act:["Haqiqiy","Actual","Факт"],
+k0:["Sotuv (mln dona)","Sales (m units)","Продажи (млн шт.)"],k1:["Tushum (mlrd soʻm)","Revenue (bn UZS)","Выручка (млрд сум)"],k2:["Savdo nuqtalari","Retail outlets","Торговые точки"],k3:["HoReCa obyektlari","HoReCa venues","Объекты HoReCa"],k4:["Obunachilar","Followers","Подписчики"],k5:["Brend bilinishi (%)","Brand awareness (%)","Узнаваемость (%)"],k6:["Takroriy xarid (%)","Repeat purchase (%)","Повторные покупки (%)"],
+ds:["Bajarildi","On target","Выполнено"],dp:["Jarayonda","In progress","В процессе"],db:["Orqada","Behind","Отстаёт"],
+risk:["Xavflar (ehtimol × taʼsir)","Risks (likelihood × impact)","Риски (вероятность × влияние)"],
+r0:["Yetakchi brendlar narx bosimi","Price pressure from leaders","Ценовое давление лидеров"],r1:["Mavsumiylik","Seasonality","Сезонность"],r2:["Aktsiz oʻzgarishi","Excise tax change","Изменение акциза"],r3:["Brend sekin tanilishi","Slow brand awareness","Медленная узнаваемость"],r4:["Hamkor zavodga bogʻliqlik","Dependence on partner factory","Зависимость от завода-партнёра"],
+bi:["Biznes gʻoyalari (taʼsir ÷ murakkablik)","Business ideas (impact ÷ effort)","Бизнес-идеи (эффект ÷ сложность)"],ai:["Ilovani yangilash takliflari","App upgrade proposals","Предложения по развитию приложения"],
+i0:["0,5 l narxini +5% ga sinash","Test +5% price on 0.5 L","Тест цены 0,5 л на +5%"],i1:["300 nuqtada narx va dizayn A/B testi","A/B test price and design in 300 outlets","A/B-тест цены и дизайна в 300 точках"],i2:["Qishki limited edition (zanjabil-limon)","Winter limited edition (ginger-lemon)","Зимняя лимитированная серия (имбирь-лимон)"],i3:["Muzlatgich uchun minimal sotuv shartnomasi","Minimum sell-out clause for fridges","Минимальный объём продаж для холодильников"],i4:["QR + Telegram keshbek va takroriy xarid","QR + Telegram cashback and repeat purchase","QR + Telegram кэшбэк и повторные покупки"],i5:["Talabalar elchilari dasturi","Campus ambassador program","Программа студенческих амбассадоров"],
+u0:["Haqiqiy login va server ruxsatlari (NestJS, PostgreSQL)","Real login and server-side permissions (NestJS, PostgreSQL)","Реальный вход и серверные права (NestJS, PostgreSQL)"],u1:["Oflayn mobil ilova: QR bilan partiya va omborni skanerlash","Offline mobile app: scan batches and stock by QR","Офлайн-приложение: QR-скан партий и склада"],u2:["AI prognoz: mavsum va nuqta boʻyicha talab, xarid tavsiyasi","AI forecast: demand by season and outlet, purchase advice","AI-прогноз спроса по сезонам и точкам, советы по закупкам"],u3:["Xarita, marshrut rejalashtirish, muzlatgich kuzatuvi","Map, route planning, fridge tracking","Карта, маршруты, учёт холодильников"],u4:["PDF/Excel eksport va audit jurnali","PDF/Excel export and audit trail","Экспорт PDF/Excel и журнал аудита"],u5:["Telegram, Payme, Click, elektron hisob-faktura","Telegram, Payme, Click, e-invoice integrations","Интеграции Telegram, Payme, Click, э-счета"],
+demo:["Namunaviy maʼlumotlar. Manba: marketing reja fayli.","Demo data. Source: marketing plan file.","Демо-данные. Источник: файл маркетингового плана."],
+order:["Buyurtma","Order","Заказ"],product:["Mahsulot","Product","Продукт"],line:["Liniya","Line","Линия"],planned:["Reja","Planned","План"],actual:["Fakt","Actual","Факт"],done:["Bajarildi","Done","Выполнено"],
+rolenote:["Sizning rolingiz partiyalarni faqat koʻra oladi.","Your role can only view batches.","Ваша роль может только просматривать партии."],pending:["Kutilmoqda","Pending","Ожидает"],pass:["Oʻtdi","Passed","Прошла"],fail:["Oʻtmadi","Failed","Не прошла"],release:["Partiyani chiqarish","Release batch","Выпустить партию"],
+s0:["Chiqarilgan","Released","Выпущена"],s1:["Karantin","Quarantined","Карантин"],s2:["Tekshiruvda","In inspection","На проверке"],s3:["Chiqarishga tayyor","Ready to release","Готова к выпуску"],made:["ishlab chiqarildi","produced","произведено"],yield:["Chiqish","Yield","Выход"],spec:["Me’yorlar tasdiqlangan spetsifikatsiyadan olinadi. Raqamli oʻlchov kiritilganda avtomatik tekshiriladi.","Limits come from approved specifications and auto-validate numeric readings.","Нормы берутся из утверждённых спецификаций и проверяются автоматически."],
+c0:["Brix (°Bx)","Brix (°Bx)","Brix (°Bx)"],c1:["pH","pH","pH"],c2:["Gaz darajasi (g/L)","Carbonation (g/L)","Газация (г/л)"],c3:["Quyish hajmi (%)","Filling volume (%)","Объём налива (%)"],c4:["Qadoq butunligi","Packaging integrity","Целостность упаковки"],c5:["Etiketka","Label accuracy","Этикетка"],
+item:["Nomi","Item","Позиция"],have:["Mavjud","On hand","В наличии"],min:["Minimum","Minimum","Минимум"],status:["Holati","Status","Статус"],lowS:["Kam","Low","Мало"],okS:["Yaxshi","OK","Норма"],
+n0:["Suv (L)","Water (L)","Вода (л)"],n1:["Shakar (kg)","Sugar (kg)","Сахар (кг)"],n2:["Konsentrat (kg)","Concentrate (kg)","Концентрат (кг)"],n3:["PET 0,5/1 L (dona)","PET 0.5/1 L (pcs)","ПЭТ 0,5/1 л (шт.)"],n4:["Banka 0,33 L (dona)","Cans 0.33 L (pcs)","Банки 0,33 л (шт.)"],n5:["Qopqoq (dona)","Caps (pcs)","Крышки (шт.)"],n6:["CO₂ (kg)","CO₂ (kg)","CO₂ (кг)"],
+task:["Vazifa","Task","Задача"],owner:["Masʼul","Owner","Ответственный"],due:["Muddat","Due","Срок"],
+t0:["2-liniya plomba mashinasini tozalash","Clean filler on Line 2","Очистить розлив на линии 2"],t1:["B omborda qopqoqlarni sanash","Count caps in warehouse B","Пересчитать крышки на складе B"],t2:["1-liniya smena hisoboti","Line 1 shift report","Отчёт смены линии 1"],w0:["Xodim","Employee","Сотрудник"],w1:["Nazoratchi","Supervisor","Супервайзер"],d0:["Bugun","Today","Сегодня"],d1:["Ertaga","Tomorrow","Завтра"],
+ts0:["Tayinlangan","Assigned","Назначена"],ts1:["Qabul qilindi","Accepted","Принята"],ts2:["Jarayonda","In progress","В работе"],ts3:["Topshirildi","Submitted","Сдана"],ts4:["Tasdiqlandi","Approved","Утверждена"],a1:["Qabul qilish","Accept","Принять"],a2:["Boshlash","Start","Начать"],a3:["Topshirish","Submit","Сдать"],a4:["Tasdiqlash","Approve","Утвердить"],rejBtn:["Qaytarish","Return","Вернуть"],
+ceo:["Direktor","CEO / Director","Директор"],ops:["Operatsion menejer","Operations manager","Операционный менеджер"],qc:["Sifat mutaxassisi","Quality specialist","Специалист по качеству"],emp:["Zavod xodimi","Factory employee","Сотрудник завода"],stat:["Statistika boʻlimi","Statistics","Статистика"],hr:["Kadrlar","HR","Кадры"],msgs:["Xatlar","Messages","Сообщения"],
+hc:["Lavozim oʻrinlari","Planned positions","Штатные места"],vac:["Boʻsh vakansiyalar","Open vacancies","Открытые вакансии"],payr:["Oylik ish haqi fondi (mln soʻm)","Monthly payroll (m UZS)","ФОТ в месяц (млн сум)"],shr:["Doimiy xarajat byudjetidan ulushi","Share of fixed-cost budget","Доля постоянных расходов"],pos:["Lavozim","Position","Должность"],cnt:["Soni","Count","Кол."],fil:["Band","Filled","Занято"],opn:["Boʻsh","Open","Вакантно"],sal:["Maosh (mln soʻm, taxminiy)","Salary (m UZS, estimate)","Оклад (млн сум, оценка)"],sum:["Jami","Total","Итого"],
+p0:["Operatsion menejer","Operations manager","Операционный менеджер"],p1:["Ishlab chiqarish nazoratchisi","Production supervisor","Супервайзер производства"],p2:["Sifat mutaxassisi","Quality specialist","Специалист по качеству"],p3:["Ombor mudiri","Warehouse manager","Заведующий складом"],p4:["Logistika menejeri","Logistics manager","Менеджер по логистике"],p5:["Savdo vakili","Sales representative","Торговый представитель"],p6:["SMM menejer","SMM manager","SMM-менеджер"],p7:["Buxgalter","Accountant","Бухгалтер"],p8:["Statistika tahlilchisi","Statistics analyst","Аналитик статистики"],
+cand:["Nomzodlar va suhbatlar","Candidates and interviews","Кандидаты и собеседования"],nm:["Ism","Name","Имя"],iv:["Suhbat vaqti","Interview time","Время собеседования"],cs0:["Yangi","New","Новый"],cs1:["Suhbat","Interview","Собеседование"],cs2:["Taklif","Offer","Оффер"],cs3:["Rad etildi","Rejected","Отказ"],cs4:["Ishga olindi","Hired","Нанят"],addc:["Nomzod qoʻshish","Add candidate","Добавить кандидата"],
+newm:["Yangi topshiriq","New assignment","Новое поручение"],ph:["Statistika boʻlimiga topshiriq yozing","Write an assignment for Statistics","Напишите поручение отделу статистики"],send:["Yuborish","Send","Отправить"],rep:["Javob keldi","Answered","Есть ответ"],wait:["Javob kutilmoqda","Waiting for reply","Ожидает ответа"],dr:["Kunlik tushum (mln soʻm)","Daily revenue (m UZS)","Выручка за день (млн сум)"],dc:["Ishlab chiqarish xarajati (mln soʻm)","Production cost (m UZS)","Производственные затраты (млн сум)"],note:["Izoh","Note","Комментарий"],sendr:["Boshliqqa yuborish","Send to CEO","Отправить директору"],net:["Farq","Difference","Разница"],logt:["Faoliyat jurnali","Activity log","Журнал действий"],
+l0:["Topshiriq yuborildi","Assignment sent","Поручение отправлено"],l1:["Javob yuborildi","Reply sent","Ответ отправлен"],l2:["Partiya chiqarildi","Batch released","Партия выпущена"],l3:["Nomzod qoʻshildi","Candidate added","Кандидат добавлен"],l4:["Yangi vazifa yaratildi","Task created","Задача создана"],l5:["Vazifa qaytarildi","Task returned","Задача возвращена"],l6:["Yangi partiya ochildi (ombor kamaydi)","New batch opened (stock deducted)","Открыта партия (склад списан)"],l7:["Ombor toʻldirildi","Inventory restocked","Склад пополнен"],
+tlt:["Ishga tushirish rejasi (12 oy)","Launch plan (12 months)","План запуска (12 месяцев)"],tl0:["Tadqiqot, resept, zavod tanlash","Research, recipes, factory choice","Исследование, рецепты, выбор завода"],tl1:["Dizayn va shartnomalar","Design and contracts","Дизайн и договоры"],tl2:["Pilot va launch (300 nuqta)","Pilot and launch (300 outlets)","Пилот и запуск (300 точек)"],tl3:["Sampling, blogerlar, 800 nuqta","Sampling, bloggers, 800 outlets","Сэмплинг, блогеры, 800 точек"],tl4:["Yoz choʻqqisi, 1 500 nuqta","Summer peak, 1,500 outlets","Летний пик, 1 500 точек"],tl5:["Baholash va 2-bosqich","Review and phase 2","Оценка и 2-й этап"],
+segt:["Maqsadli segmentlar","Target segments","Целевые сегменты"],g0:["Talabalar, 16–24","Students, 16–24","Студенты, 16–24"],g1:["Yosh mutaxassislar, 25–34","Young professionals, 25–34","Молодые специалисты, 25–34"],g2:["Oilalar, 30–45","Families, 30–45","Семьи, 30–45"],g3:["Faol turmush tarzi","Active lifestyle","Активный образ жизни"],pm:["Asosiy","Main","Основной"],ps:["Ikkilamchi","Secondary","Вторичный"],
+newb:["Yangi partiya va buyurtma ochish","Open new batch & production order","Открыть новую партию и заказ"],qty:["Miqdor (dona)","Quantity (units)","Количество (шт.)"],rej:["Brak (dona)","Rejects (units)","Брак (шт.)"],openb:["Partiya ochish","Open batch","Открыть партию"],restock:["Kirim (+)","Restock (+)","Пополнить (+)"],
+newt:["Yangi vazifa qoʻshish","Add new task","Добавить задачу"],tph:["Vazifa nomi...","Task title...","Название задачи..."],prio:["Muhim","Urgent","Срочно"],norm:["Oddiy","Normal","Обычная"],addt:["Vazifa qoʻshish","Add task","Добавить задачу"],
+all:["Barchasi","All","Все"],norml:["Meʼyor","Spec","Норма"],val:["Oʻlchov","Reading","Замер"],lowWarn:["Diqqat: baʼzi xomashyolar minimumdan past!","Warning: some raw materials are low!","Внимание: нехватка сырья на складе!"],
+defMsg:["Bir kunlik tushum va ishlab chiqarish xarajati haqida maʼlumot bering.","Provide daily revenue and production cost report.","Предоставьте отчёт о дневной выручке и затратах."],
+reset:["Demo holatga qaytarish","Reset demo","Сбросить демо"],
+short:["Xomashyo yetarli emas","Not enough raw material","Недостаточно сырья"],cxb:["Partiyani bekor qilish","Cancel batch","Отменить партию"],l8:["Partiya bekor qilindi (ombor tiklandi)","Batch cancelled (stock restored)","Партия отменена (склад восстановлен)"],acc:["Buxgalter","Accountant","Бухгалтер"],books:["Buxgalteriya","Accounting","Бухгалтерия"],mm_to:["Kimga","To","Кому"],mm_all:["Barcha boʻlimlar (zavod xodimlaridan tashqari)","All departments (except factory staff)","Все отделы (кроме заводских)"],mm_k0:["Xat","Letter","Письмо"],mm_k1:["Topshiriq","Assignment","Поручение"],tp_rev:["Tushum","Revenue","Выручка"],tp_pay:["Oylik ish haqi hisoboti","Payroll report","Отчёт по зарплате"],tp_util:["Kommunal toʻlovlar","Utility costs","Коммунальные платежи"],tp_tax:["Soliq va hisob-fakturalar","Tax & invoices","Налоги и счета-фактуры"],tp_bud:["Byudjet va xarajatlar","Budget & expenses","Бюджет и расходы"],tp_oth:["Boshqa","Other","Другое"],mm_r:["Javob yozing","Write a reply","Напишите ответ"],ac0:["Asosiy vositalar","Fixed assets","Основные средства"],ac1:["Materiallar","Materials","Материалы"],ac2:["Xaridorlar qarzi","Receivables","Дебиторы"],ac3:["Hisob-kitob schyoti (bank)","Bank account","Расчётный счёт"],ac4:["Yetkazib beruvchilarga qarz","Payables","Кредиторы"],ac5:["Ish haqi boʻyicha qarz","Wages payable","Долг по зарплате"],ac6:["Ustav kapitali","Charter capital","Уставный капитал"],ac7:["Taqsimlanmagan foyda (xususiy kapital)","Retained earnings","Нераспр. прибыль"],ac8:["Sotishdan tushum","Sales revenue","Выручка"],ac9:["Davr xarajatlari","Period expenses","Расходы периода"],bk_a:["Aktiv","Active","Актив"],bk_p:["Passiv","Passive","Пассив"],bk_coa:["Hisoblar rejasi va qoldiqlar (mln soʻm, namunaviy)","Chart of accounts & balances (m UZS, sample)","План счетов и остатки (млн сум)"],bk_dr:["Debet","Debit","Дебет"],bk_cr:["Kredit","Credit","Кредит"],bk_amt:["Summa (mln soʻm)","Amount (m UZS)","Сумма (млн сум)"],bk_post:["Provodka kiritish","Post entry","Провести"],bk_jr:["Jurnal (provodkalar)","Journal entries","Журнал проводок"],bk_nt:["Izoh","Note","Примечание"],bk_eq:["Aktiv = Passiv: balans mos","Balanced","Баланс сходится"],bk_ne:["Balans mos emas","Not balanced","Баланс не сходится"],bk_pay:["Oylik ish haqini hisoblash (Dt 9430 / Kt 6710)","Accrue payroll (Dr 9430 / Cr 6710)","Начислить зарплату (Дт 9430 / Кт 6710)"],bk_paid:["Oylik toʻlash (Dt 6710 / Kt 5110)","Pay wages (Dr 6710 / Cr 5110)","Выплатить (Дт 6710 / Кт 5110)"],bk_docs:["Hujjatlar: bank koʻchirma, hisob-faktura, inventarizatsiya","Documents: bank statements, invoices, inventory","Документы: выписки, счета-фактуры, инвентаризация"],bk_d0:["Bank koʻchirmasi","Bank statement","Банковская выписка"],bk_d1:["Hisob-faktura","Invoice","Счёт-фактура"],bk_d2:["Inventarizatsiya dalolatnomasi","Inventory act","Акт инвентаризации"],bk_d3:["Aktivlar hisoboti","Assets report","Отчёт по активам"],bk_no:["Raqam","No.","Номер"],bk_add:["Qoʻshish","Add","Добавить"],bk_ro:["Faqat koʻrish: provodkani buxgalter kiritadi.","View only: the accountant posts entries.","Только просмотр: проводки вводит бухгалтер."],l9:["Provodka kiritildi","Entry posted","Проводка проведена"],l10:["Hujjat qoʻshildi","Document added","Документ добавлен"]
+,
+demo:["Namunaviy maʼlumotlar brauzeringizda (localStorage) saqlanadi.","Demo dataset is stored in your browser (localStorage).","Демо-данные хранятся в вашем браузере (localStorage)."],
+app_subtitle:["Ichimlik ishlab chiqarish ERP & MES tizimi","Beverage manufacturing ERP & MES","ERP и MES платформа производства напитков"],
+login_title:["Tizimga kirish","Sign in","Вход в систему"],
+login_hint:["Hisobingiz maʼlumotlarini kiriting.","Enter your account credentials.","Введите данные учётной записи."],
+art_h:["Zavod boshqaruvi bir joyda","Run the whole factory from one place","Весь завод в одном окне"],
+art_p:["Moliya, ishlab chiqarish, sifat nazorati, buxgalteriya va kadrlar: har bir rol oʻziga kerakli ekranni koʻradi.","Finance, production, quality control, accounting and HR: every role sees the screens it needs.","Финансы, производство, контроль качества, бухгалтерия и кадры: каждая роль видит нужные экраны."],
+username:["Login ID","Login ID","Логин"],password:["Parol","Password","Пароль"],
+remember_session:["Sessiyani eslab qolish","Remember session","Запомнить сессию"],
+sign_in:["Kirish","Sign in","Войти"],
+demo_accounts:["Demo hisoblar: bosib toʻldiring","Demo accounts: tap to fill","Демо-аккаунты: нажмите, чтобы заполнить"],
+invalid_creds:["Login yoki parol notoʻgʻri","Invalid login ID or password","Неверный логин или пароль"],
+account_disabled:["Hisob faol emas","Account is disabled","Аккаунт отключён"],
+too_many:["Juda koʻp urinish. 30 soniyadan keyin qayta urining.","Too many attempts. Try again in 30 seconds.","Слишком много попыток. Повторите через 30 секунд."],
+session_locked:["Sessiya bloklandi","Session locked","Сессия заблокирована"],
+session_timeout_desc:["Xavfsizlik uchun tizim qulflandi. Davom etish uchun tasdiqlang.","Locked for security. Verify your identity to continue.","Заблокировано для безопасности. Подтвердите вход."],
+unlock:["Ochish","Unlock","Разблокировать"],
+enter_pin:["4 xonali PIN kodni kiriting","Enter 4-digit PIN","Введите 4-значный PIN"],
+invalid_pin:["PIN kod notoʻgʻri","Incorrect PIN","Неверный PIN-код"],
+or_password:["Yoki parol bilan oching","Or unlock with password","Или разблокируйте паролем"],
+lock_now:["Qulflash","Lock","Заблокировать"],sign_out:["Chiqish","Sign out","Выйти"],
+profile:["Profil va xavfsizlik","Profile & security","Профиль и безопасность"],
+change_password:["Parolni oʻzgartirish","Change password","Сменить пароль"],
+current_password:["Joriy parol","Current password","Текущий пароль"],
+new_password:["Yangi parol","New password","Новый пароль"],
+confirm_password:["Parolni tasdiqlang","Confirm password","Подтвердите пароль"],
+password_updated:["Parol yangilandi","Password updated","Пароль обновлён"],
+password_mismatch:["Yangi parollar mos emas","New passwords do not match","Пароли не совпадают"],
+password_short:["Parol kamida 6 belgidan iborat boʻlishi kerak","Password must be at least 6 characters","Пароль минимум 6 символов"],
+wrong_current:["Joriy parol notoʻgʻri","Current password is incorrect","Текущий пароль неверный"],
+timeout_setting:["Avto-qulflash vaqti","Auto-lock timeout","Автоблокировка"],minutes:["daq.","min","мин"],never:["Oʻchirilgan","Off","Выкл."],
+pin_title:["Tezkor ochish PIN kodi","Quick-unlock PIN","PIN для быстрого входа"],
+set_pin:["PIN oʻrnatish","Set PIN","Установить PIN"],pin_remove:["PINni olib tashlash","Remove PIN","Удалить PIN"],
+pin_saved:["PIN kod saqlandi","PIN saved","PIN-код сохранён"],pin_removed:["PIN olib tashlandi","PIN removed","PIN удалён"],pin_bad:["PIN aynan 4 ta raqam boʻlishi kerak","PIN must be exactly 4 digits","PIN должен состоять из 4 цифр"],
+user_mgmt:["Foydalanuvchilar (RBAC)","Users (RBAC)","Пользователи (RBAC)"],
+add_user:["Foydalanuvchi qoʻshish","Add user","Добавить пользователя"],full_name:["Toʻliq ism","Full name","Полное имя"],role:["Rol","Role","Роль"],
+reset_pwd:["Parolni tiklash","Reset password","Сбросить пароль"],active:["Faol","Active","Активен"],inactive:["Nofaol","Inactive","Отключён"],
+user_created:["Foydalanuvchi yaratildi","User created","Пользователь создан"],user_exists:["Bunday login band yoki maʼlumot toʻliq emas","Login is taken or the form is incomplete","Логин занят или форма не заполнена"],
+user_upd:["Foydalanuvchi yangilandi","User updated","Пользователь обновлён"],disable:["Oʻchirish","Disable","Отключить"],enable:["Yoqish","Enable","Включить"],
+access_denied:["Sizning rolingizda bu amalni bajarish huquqi yoʻq.","Permission denied for your role.","Недостаточно прав для вашей роли."],
+reset_confirm:["Barcha operatsion maʼlumotlar (zavod, sifat, vazifalar, buxgalteriya) boshlangʻich holatga qaytariladi. Foydalanuvchilar saqlanadi.","All operational data (factory, quality, tasks, accounting) returns to the initial demo state. Users are kept.","Все операционные данные вернутся к исходным. Пользователи сохранятся."],
+cancel:["Bekor qilish","Cancel","Отмена"],confirm:["Tasdiqlash","Confirm","Подтвердить"],close:["Yopish","Close","Закрыть"],
+l_login:["Tizimga kirdi","Signed in","Вход в систему"],l_logout:["Tizimdan chiqdi","Signed out","Выход из системы"],l_reset:["Demo maʼlumotlar tiklandi","Demo data reset","Демо-данные сброшены"],
+l_pwd:["Parol oʻzgartirildi","Password changed","Пароль изменён"],l_user:["Foydalanuvchi boshqaruvi","User management","Управление пользователями"],l_import:["Maʼlumot import qilindi","Data imported","Данные импортированы"],
+line_status:["Liniyalar holati","Production lines","Статус линий"],line_running:["Ishlamoqda","Running","В работе"],line_idle:["Boʻsh","Idle","Простой"],
+bom_preview:["BOM sarfi (avto-ayirish)","BOM deduction preview","Списание по BOM"],bom_left:["qoladi","left","останется"],
+attn:["Diqqat talab qiladi","Needs attention","Требует внимания"],attn_none:["Hozircha hammasi joyida","Everything is on track","Пока всё в порядке"],
+attn_low:["Minimumdan past xomashyo","Materials below minimum","Сырьё ниже минимума"],attn_ready:["Chiqarishga tayyor partiya","Batches ready to release","Партии готовы к выпуску"],
+attn_q:["Karantindagi partiya","Quarantined batches","Партии в карантине"],attn_tasks:["Tasdiqlash kutilmoqda","Tasks awaiting approval","Задачи ждут утверждения"],attn_msgs:["Javobsiz topshiriq","Unanswered assignments","Поручения без ответа"],
+ord_prog:["Buyurtmalar bajarilishi","Production orders","Выполнение заказов"],
+export_data:["Zaxira nusxa (JSON)","Back up data (JSON)","Резервная копия (JSON)"],import_data:["Zaxiradan tiklash","Restore from backup","Восстановить из копии"],
+data_h:["Maʼlumotlar","Data","Данные"],imported:["Maʼlumot tiklandi","Data restored","Данные восстановлены"],import_err:["Fayl yaroqsiz","Invalid backup file","Неверный файл"],
+vcost:["Oʻzgaruvchan xarajat (soʻm/dona)","Variable cost (UZS/unit)","Перем. затраты (сум/шт.)"],margin:["Marja (soʻm/dona)","Margin (UZS/unit)","Маржа (сум/шт.)"],
+fixedc:["Doimiy xarajat","Fixed costs","Постоянные расходы"],mktc:["Marketing xarajati","Marketing cost","Маркетинг"],volume:["Sotuv hajmi","Sales volume","Объём продаж"],
+proj:["3 yillik prognoz","3-year projection","Прогноз на 3 года"],
+view_only:["Faqat koʻrish rejimi: oʻzgartirish huquqingiz yoʻq.","View-only: you cannot edit this section.","Режим просмотра: редактирование недоступно."],
+more:["Boshqa","More","Ещё"],theme:["Mavzu","Theme","Тема"],
+sc_h:["Stsenariy","Scenario","Сценарий"],
+score:["ball","score","балл"],ratio:["taʼsir / murakkablik","impact / effort","эффект / сложность"],
+prod_h:["Mahsulotlar va sarf me’yori (1000 dona uchun)","Products and BOM (per 1,000 units)","Продукция и нормы расхода (на 1000 шт.)"],
+resp:["Javob","Reply","Ответ"],
+sent_by:["Yozdi","By","Автор"],nodata:["Maʼlumot yoʻq","No data yet","Данных пока нет"],
+no_msgs:["Xatlar yoʻq","No messages","Сообщений нет"],
+total_pay:["Oylik ish haqi","Monthly payroll","Месячный ФОТ"],
+who:["Kim","Who","Кто"],when:["Qachon","When","Когда"],actn:["Amal","Action","Действие"],
+dtype:["Hujjat turi","Document type","Тип документа"],
+};
+const LG=["uz","en","ru"];
+const KEY="peak-factory-os-web-v1",SKEY="peak-factory-os-session",LKEY="peak-factory-os-locked";
+
+/* ================= helpers ================= */
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const f=(x,d=2)=>(+x).toFixed(d);
+const n=x=>Math.round(+x).toLocaleString("en-US").replace(/,/g," ");
+const q=x=>{const v=+x;return Math.abs(v-Math.round(v))<1e-9?n(v):v.toLocaleString("en-US",{maximumFractionDigits:1}).replace(/,/g," ")};
+const clamp=(v,a=0,b=100)=>Math.min(b,Math.max(a,v));
+const p2=x=>String(x).padStart(2,"0");
+const nowS=()=>{const d=new Date();return `${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())} ${p2(d.getHours())}:${p2(d.getMinutes())}`};
+const today=()=>nowS().slice(0,10);
+const ini=s=>String(s).split(/\s+/).map(w=>w[0]).slice(0,2).join("").toUpperCase();
+
+/* ---- SHA-256 (pure JS, works on file:// too) ---- */
+const sha256=(()=>{const K=[],H0=[];let c=0;
+  for(let m=2;c<64;m++){let p=true;for(let d=2;d*d<=m;d++)if(m%d===0){p=false;break}
+    if(p){if(c<8)H0[c]=(Math.pow(m,.5)%1)*4294967296|0;K[c]=(Math.pow(m,1/3)%1)*4294967296|0;c++}}
+  return s=>{
+    const b=new TextEncoder().encode(s),l=b.length,tot=((l+9+63)>>6)<<6,buf=new Uint8Array(tot);
+    buf.set(b);buf[l]=0x80;const dv=new DataView(buf.buffer);
+    dv.setUint32(tot-4,(l*8)>>>0);dv.setUint32(tot-8,Math.floor(l*8/4294967296));
+    let h=H0.slice();const w=new Array(64);
+    for(let o=0;o<tot;o+=64){
+      for(let i=0;i<16;i++)w[i]=dv.getUint32(o+i*4);
+      for(let i=16;i<64;i++){const a=w[i-15],e=w[i-2];
+        const s0=((a>>>7)|(a<<25))^((a>>>18)|(a<<14))^(a>>>3),s1=((e>>>17)|(e<<15))^((e>>>19)|(e<<13))^(e>>>10);
+        w[i]=(w[i-16]+s0+w[i-7]+s1)|0}
+      let [a,b2,c2,d,e,f2,g,hh]=h;
+      for(let i=0;i<64;i++){
+        const S1=((e>>>6)|(e<<26))^((e>>>11)|(e<<21))^((e>>>25)|(e<<7)),ch=(e&f2)^(~e&g),t1=(hh+S1+ch+K[i]+w[i])|0;
+        const S0=((a>>>2)|(a<<30))^((a>>>13)|(a<<19))^((a>>>22)|(a<<10)),mj=(a&b2)^(a&c2)^(b2&c2),t2=(S0+mj)|0;
+        hh=g;g=f2;f2=e;e=(d+t1)|0;d=c2;c2=b2;b2=a;a=(t1+t2)|0}
+      const v=[a,b2,c2,d,e,f2,g,hh];h=h.map((x,i)=>(x+v[i])|0)}
+    return h.map(x=>(x>>>0).toString(16).padStart(8,"0")).join("")}})();
+const rnd=()=>{try{return [...crypto.getRandomValues(new Uint8Array(12))].map(x=>x.toString(16).padStart(2,"0")).join("")}catch(e){return Math.random().toString(16).slice(2)+Date.now().toString(16)}};
+const hashPw=(pw,salt)=>{let h=pw;for(let i=0;i<400;i++)h=sha256(salt+h+pw);return h};
+
+/* ================= domain data ================= */
+const MODS=["home","finance","growth","factory","quality","books","hr","msgs","tasks","ideas"];
+const ROLES={
+  ceo:{mods:MODS},
+  acc:{mods:["home","books","msgs","tasks"]},
+  ops:{mods:["home","growth","factory","quality","msgs","tasks","ideas"]},
+  hr:{mods:["home","hr","msgs","tasks"]},
+  qc:{mods:["home","factory","quality","tasks"]},
+  stat:{mods:["home","finance","growth","msgs"]},
+  emp:{mods:["factory","tasks"]}
+};
+const ROLE_KEYS=["ceo","acc","ops","hr","qc","stat","emp"];
+const CAN={
+  finance:r=>r=="ceo"||r=="stat",kpi:r=>["ceo","ops","stat"].includes(r),factory:r=>r=="ceo"||r=="ops",
+  qc:r=>r=="qc",books:r=>r=="ceo"||r=="acc",hr:r=>r=="ceo"||r=="hr",exec:r=>r=="ceo",
+  tasks:r=>["ceo","ops","hr"].includes(r),users:r=>r=="ceo",reset:r=>r=="ceo"
+};
+const SEED_USERS=[["director","Alisher Karimov","ceo","PeakCeo@2026"],["accountant","Dilshod Tursunov","acc","PeakAcc@2026"],["operations","Rustam Xolmatov","ops","PeakOps@2026"],["hr","Madina Umarova","hr","PeakHr@2026"],["quality","Aziza Karimova","qc","PeakQc@2026"],["stats","Dilnoza Rakhimova","stat","PeakStat@2026"],["employee","Sardor Toshmatov","emp","PeakEmp@2026"]];
+
+const RCP=["ops","hr","stat","acc"],TOP=["rev","pay","util","tax","bud","oth"];
+const ACC=[["0100","ac0",0,600],["1000","ac1",0,150],["4010","ac2",0,80],["5110","ac3",0,270],["6010","ac4",1,90],["6710","ac5",1,40],["8300","ac6",1,800],["8700","ac7",1,170],["9010","ac8",1,0],["9430","ac9",0,0]];
+const POS=[1,2,2,1,1,6,1,1,1];
+const VOL=[3.6,7.2,10.8],FIX=[2.4,3,3.6],MKT=[3,3.6,4],SF=[.8,1,1.2],CF=[1.05,1,.98],BUD=[1,.8,.4,.4,.2,.2];
+// BOM per 1,000 units: water L, sugar kg, concentrate kg, PET pcs, cans pcs, caps pcs, CO2 kg
+const PRODS=[
+  {name:"PEAK Frost 0.5 L PET",code:"FROST",bom:[500,50,2.5,1000,0,1000,6],brix:[10.0,11.5]},
+  {name:"PEAK Citrus 0.33 L",code:"CITRUS",bom:[330,33,1.8,0,1000,0,4.5],brix:[9.5,11.0]},
+  {name:"PEAK Berry 1.0 L PET",code:"BERRY",bom:[1000,100,5.0,1000,0,1000,11],brix:[10.5,12.0]},
+  {name:"PEAK Zero 0.5 L PET",code:"ZERO",bom:[500,0,2.5,1000,0,1000,6],brix:[0.0,0.5]}
+];
+const QSPEC={1:[2.8,3.5],2:[3.5,4.5],3:[98,102]};
+const KT=[3.6,12.96,1500,150,100000,35,30],RK=[16,15,12,12,10],QS=[.4,.8,1.4,1],OUT=[[4,300],[6,800],[9,1500],[12,1500]];
+const BI=[[5,2],[4,2],[4,3],[4,2],[4,3],[3,2]],AI=[[5,4],[5,3],[5,4],[4,3],[4,2],[4,3]];
+
+function defaultOps(){return{
+  kpi:["","","","","","",""],filled:[0,0,0,0,0,0,0,0,0],
+  orders:[["PO-2041","PEAK Frost 0.5 L PET",12000,12000,"2"],["PO-2042","PEAK Citrus 0.33 L",9600,9600,"1"],["PO-2043","PEAK Berry 1.0 L PET",6000,6000,"2"],["PO-2044","PEAK Zero 0.5 L PET",8000,5200,"1"]],
+  inv:[[12000,1500],[1800,2000],[96,60],[24000,15000],[8200,10000],[31000,20000],[540,300]],
+  batches:[
+    {id:"PEAK-FROST-20261213-001",p:"PEAK Frost 0.5 L PET",line:"2",qty:12000,rej:180,c:[1,1,1,1,0,0],m:[10.6,3.1,4.0,100.2,null,null],rel:0,relBy:"",relAt:"",po:"PO-2041"},
+    {id:"PEAK-CITRUS-20261212-002",p:"PEAK Citrus 0.33 L",line:"1",qty:9600,rej:240,c:[1,1,1,1,1,1],m:[10.2,3.0,3.9,99.8,null,null],rel:0,relBy:"",relAt:"",po:"PO-2042"},
+    {id:"PEAK-BERRY-20261211-001",p:"PEAK Berry 1.0 L PET",line:"2",qty:6000,rej:310,c:[1,2,1,1,1,1],m:[11.1,3.8,4.1,100.0,null,null],rel:0,relBy:"",relAt:"",po:"PO-2043"}
+  ],
+  tasks:[{tk:0,w:"w0",d:"d0",st:0,pr:1},{tk:1,w:"w0",d:"d1",st:2,pr:0},{tk:2,w:"w1",d:"d0",st:3,pr:0}],
+  sal:[12,7,6,6,7,4.5,6,6,6],
+  cands:[{n:"Aziza K.",p:2,d:"2026-12-16T10:00",s:1},{n:"Jasur M.",p:5,d:"2026-12-16T14:30",s:1},{n:"Dilnoza R.",p:8,d:"2026-12-17T11:00",s:0},{n:"Sardor T.",p:1,d:"",s:0}],
+  msgs:[{def:1,to:"stat",tp:"rev",k:0,t:"",ts:"2026-12-13 09:00",r:[]}],ledger:[],docs:[]}}
+const mkUser=(username,fullName,role,pw)=>{const salt=rnd();return{username,fullName,role,salt,hash:hashPw(pw,salt),active:true,lockMin:5,pin:null,created:nowS()}};
+
+/* ================= state ================= */
+function load(){
+  let d=null;try{d=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){}
+  const base={users:null,ops:defaultOps(),cfg:{sc:1,price:3600,vol:3.6},prefs:{lang:0,theme:null},log:[]};
+  if(d&&typeof d==="object")for(const k of Object.keys(base))if(d[k]!==undefined&&d[k]!==null)base[k]=d[k];
+  base.ops=Object.assign(defaultOps(),base.ops);
+  if(!Array.isArray(base.users)||!base.users.length)base.users=SEED_USERS.map(u=>mkUser(...u));
+  return base}
+let DB=load();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}};
+let O=DB.ops,CFG=DB.cfg,L=DB.prefs.lang||0;
+const t=k=>D[k]?(D[k][L]??D[k][0]):k;
+
+let ME=null,LOCKED=false,MEM_SES=null,fails=0,blockedUntil=0,lastAct=Date.now();
+const UI={tab:"home",tFilter:"all",loginErr:"",lockErr:""};
+const getSes=()=>{try{return JSON.parse(localStorage.getItem(SKEY)||sessionStorage.getItem(SKEY)||"null")}catch(e){return MEM_SES}};
+const setSes=(u,rem)=>{MEM_SES=u?{u}:null;try{localStorage.removeItem(SKEY);sessionStorage.removeItem(SKEY);if(u)(rem?localStorage:sessionStorage).setItem(SKEY,JSON.stringify({u}))}catch(e){}};
+const setLockFlag=v=>{try{v?sessionStorage.setItem(LKEY,"1"):sessionStorage.removeItem(LKEY)}catch(e){}};
+const A=(k,det="")=>{DB.log.push({ts:nowS(),u:ME?ME.username:"",n:ME?ME.fullName:"",w:ME?ME.role:"",k,det});DB.log=DB.log.slice(-300)};
+const roleOk=()=>ME&&ME.role;
+const can=k=>ME&&CAN[k](ME.role);
+
+/* ================= finance ================= */
+function calc(y){
+  const v=(y?VOL[y]:CFG.vol)*SF[CFG.sc],vc=2300*CF[CFG.sc],m=CFG.price-vc,rev=v*CFG.price/1000,fm=FIX[y]+MKT[y],op=v*m/1000-fm;
+  return{v,vc,m,rev,op,fm,fix:FIX[y],mkt:MKT[y],be:m>0?fm*1000/m:0}}
+function payback(){const a=calc(0),b=calc(1);return a.op<0&&b.op>0?12+(-a.op)/(b.op/12):null}
+
+/* ================= icons ================= */
+const ICONS={
+  home:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+  finance:'<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
+  growth:'<path d="M5 21V11M12 21V4M19 21v-8"/>',
+  factory:'<path d="M3 21V10l6 4v-4l6 4V5h6v16z"/><path d="M8 18h1M13 18h1M18 18h1"/>',
+  quality:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/>',
+  books:'<path d="M4 4h12a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z"/><path d="M8 8h7M8 12h7"/>',
+  hr:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14.2c2.7.2 4.5 2 4.5 4.8"/>',
+  msgs:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+  tasks:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8.5 12 2.5 2.5 4.5-5"/>',
+  ideas:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/>',
+  lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+  logout:'<path d="M9 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4"/><path d="m16 8 4 4-4 4M20 12H9"/>',
+  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>',
+  x:'<path d="M6 6l12 12M18 6 6 18"/>',
+  eye:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  eyeoff:'<path d="M3 3l18 18"/><path d="M10.6 6.1A9.6 9.6 0 0 1 12 6c6.4 0 10 6 10 6a17 17 0 0 1-3.2 3.9M6.6 7.6A17 17 0 0 0 2 12s3.6 6 10 6c1.4 0 2.7-.3 3.8-.8"/>',
+  alert:'<path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17.5v.01"/>',
+  more:'<circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/>',
+  download:'<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>',
+  upload:'<path d="M12 16V5M7 9l5-5 5 5M5 20h14"/>',
+  info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  check:'<path d="m5 12.5 4.5 4.5L19 7.5"/>'
+};
+const ic=(k,s=20)=>`<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k]||""}</svg>`;
+const mark=(s=38)=>`<svg width="${s}" height="${s}" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#0B3C5D"/><rect x=".75" y=".75" width="38.5" height="38.5" rx="10.3" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1.5"/><path d="M6.5 30 16.5 12l5.2 8.4 3.2-4.6L33.5 30z" fill="url(#pkg)"/><path d="m16.5 12 2.6 4.4-2.6-1.2-2.6 1.2z" fill="#fff" opacity=".9"/></svg>`;
+
+/* ================= charts ================= */
+function barChart(vals,labels,dec=2){
+  const W=320,H=176,pt=24,pb=36,pl=10,pr=10,lo=Math.min(0,...vals),hi=Math.max(0,...vals),r=(hi-lo)||1,ch=H-pt-pb,y0=pt+hi/r*ch,bw=(W-pl-pr)/vals.length;
+  let s=`<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(labels.join(", "))}"><line x1="${pl}" x2="${W-pr}" y1="${y0}" y2="${y0}" stroke="var(--border)"/>`;
+  vals.forEach((v,i)=>{const h=Math.max(Math.abs(v)/r*ch,1.5),w=Math.min(bw*.56,64),x=pl+i*bw+(bw-w)/2,y=v>=0?y0-h:y0,cx=x+w/2;
+    s+=`<rect class="${UI.anim?"b":""}" x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="${v<0?"var(--bad)":"var(--chart)"}" style="animation-delay:${i*70}ms"><title>${esc(labels[i])}: ${dec==0?n(v):f(v,dec)}</title></rect><text x="${cx}" y="${v>=0?y-6:y+h+13}" font-size="11.5" font-weight="700" text-anchor="middle" fill="var(--ink)">${dec==0?n(v):f(v,dec)}</text><text x="${cx}" y="${H-8}" font-size="10.5" text-anchor="middle" fill="var(--mute)">${esc(labels[i])}</text>`});
+  return s+"</svg>"}
+function beChart(c){
+  const W=330,H=200,pl=36,pr=12,pt=16,pb=28,xmax=10,top=Math.max(CFG.price*xmax/1000,c.fm+xmax*c.vc/1000),ymax=Math.max(5,Math.ceil(top*1.04/5)*5);
+  const X=v=>pl+v/xmax*(W-pl-pr),Y=v=>pt+(1-v/ymax)*(H-pt-pb);
+  let s=`<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${t("be")}">`;
+  for(let i=0;i<=4;i++){const v=ymax*i/4;s+=`<line x1="${pl}" x2="${W-pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--border)"/><text x="${pl-6}" y="${Y(v)+4}" font-size="10.5" text-anchor="end" fill="var(--mute)">${q(v)}</text>`}
+  for(let v=0;v<=xmax;v+=2)s+=`<text x="${X(v)}" y="${H-9}" font-size="10.5" text-anchor="middle" fill="var(--mute)">${v}</text>`;
+  const rev=v=>v*CFG.price/1000,cost=v=>c.fm+v*c.vc/1000;
+  s+=`<polygon points="${X(0)},${Y(rev(0))} ${X(xmax)},${Y(rev(xmax))} ${X(xmax)},${Y(cost(xmax))} ${X(0)},${Y(cost(0))}" fill="var(--chart)" opacity=".07"/>`;
+  s+=`<polyline fill="none" stroke="var(--chart)" stroke-width="2.6" stroke-linecap="round" points="${X(0)},${Y(rev(0))} ${X(xmax)},${Y(rev(xmax))}"/><polyline fill="none" stroke="var(--warn)" stroke-width="2.6" stroke-linecap="round" points="${X(0)},${Y(cost(0))} ${X(xmax)},${Y(cost(xmax))}"/>`;
+  if(c.be>0&&c.be<=xmax)s+=`<line x1="${X(c.be)}" x2="${X(c.be)}" y1="${pt}" y2="${H-pb}" stroke="var(--mute)" stroke-dasharray="4 4"/><circle cx="${X(c.be)}" cy="${Y(rev(c.be))}" r="4.5" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/>`;
+  s+=`<circle cx="${X(Math.min(c.v,xmax))}" cy="${Y(rev(Math.min(c.v,xmax)))}" r="5.5" fill="var(--brand)" stroke="var(--surface)" stroke-width="2"/>`;
+  s+=`<text x="${pl}" y="9" font-size="10.5" fill="var(--mute)">${t("bn")}</text><text x="${W-pr}" y="${H-9}" dx="0" font-size="10.5" text-anchor="end" fill="var(--mute)" opacity="0">.</text></svg>`;
+  return s}
+
+/* ================= small UI pieces ================= */
+const kpi=(label,val,unit,col)=>`<div class="card kpi"><div class="lbl">${label}</div><div class="big"${col?` style="color:var(--${col})"`:""}>${val}</div><div class="unit">${unit||"&nbsp;"}</div></div>`;
+const pill=(txt,cls="")=>`<span class="pill ${cls}">${txt}</span>`;
+const bar=(pct,cls="")=>`<div class="bar" role="progressbar" aria-valuenow="${Math.round(clamp(pct))}" aria-valuemin="0" aria-valuemax="100"><i class="${cls}" style="width:${clamp(pct)}%"></i></div>`;
+const roBanner=()=>`<div class="banner">${ic("eye",18)}${t("view_only")}</div>`;
+const scSeg=()=>`<div class="seg" role="group" aria-label="${t("sc_h")}" style="margin-bottom:14px">${[0,1,2].map(i=>`<button type="button" class="${CFG.sc==i?"on":""}" data-act="sc" data-i="${i}">${t("sc"+i)}</button>`).join("")}</div>`;
+const roleName=r=>t(r);
+function bstat(b){if(b.rel)return["s0","ok"];if(b.c.includes(2))return["s1","bad"];if(b.c.includes(0))return["s2","warn"];return["s3","ok"]}
+function getSpec(b,ci){if(ci===0){const pr=PRODS.find(x=>x.name===b.p);return pr?pr.brix:[9.5,12]}return QSPEC[ci]||null}
+const rolesMods=()=>ROLES[ME.role].mods;
+const hasMod=m=>rolesMods().includes(m);
+const goAttr=m=>`data-act="nav" data-tab="${m}"`;
+
+/* ================= views ================= */
+function finKpis(){const c=calc(0),p=payback();return`<div class="grid g3 kp">${kpi(`${t("op")} · <span class="nw">${t("y1")}</span>`,f(c.op),t("bn"),c.op<0?"bad":"ok")}${kpi(t("be"),f(c.be),t("mu"))}${kpi(t("pay"),p?f(p,1):"—",t("mo"))}</div>`}
+function finChart(){const c=calc(0);return`${beChart(c)}<div class="lbl" style="margin-top:6px"><span style="color:var(--chart)">●</span> ${t("rl")} &nbsp; <span style="color:var(--warn)">●</span> ${t("cl")} &nbsp; ${t("mu")} &nbsp;·&nbsp; <b style="color:var(--${c.v<c.be?"bad":"ok"})">${c.v<c.be?t("lz"):t("pz")}</b></div>`}
+function finTable(){const cs=[0,1,2].map(calc);
+  const row=(l,fn,b)=>`<tr><td>${l}</td>${cs.map(c=>`<td class="num">${b?`<b>${fn(c)}</b>`:fn(c)}</td>`).join("")}</tr>`;
+  return`<table><tr><th></th>${[1,2,3].map(i=>`<th class="num">${t("y"+i)}</th>`).join("")}</tr>${row(`${t("volume")} (${t("mu")})`,c=>f(c.v))}${row(`${t("rev")} (${t("bn")})`,c=>f(c.rev))}${row(`${t("fixedc")} (${t("bn")})`,c=>f(c.fix))}${row(`${t("mktc")} (${t("bn")})`,c=>f(c.mkt))}${row(`${t("margin")}`,c=>n(c.m))}${row(`${t("op")} (${t("bn")})`,c=>`<span style="color:var(--${c.op<0?"bad":"ok"})">${f(c.op)}</span>`,1)}${row(`${t("be")} (${t("mu")})`,c=>f(c.be))}</table>`}
+
+const V={
+home(){
+  const c=[0,1,2].map(calc),YL=[t("y1"),t("y2"),t("y3")],mods=rolesMods();
+  const low=O.inv.filter(i=>i[0]<i[1]).length,ready=O.batches.filter(b=>!b.rel&&b.c.every(x=>x==1)).length,quar=O.batches.filter(b=>!b.rel&&b.c.includes(2)).length,
+    appr=O.tasks.filter(k=>k.st==3).length,unans=O.msgs.filter(m=>m.k==1&&!(m.r&&m.r.length)).length;
+  const it=[];
+  if(low&&mods.includes("factory"))it.push(["bad","factory",low,t("attn_low")]);
+  if(quar&&mods.includes("quality"))it.push(["bad","quality",quar,t("attn_q")]);
+  if(ready&&mods.includes("quality"))it.push(["info","quality",ready,t("attn_ready")]);
+  if(appr&&mods.includes("tasks")&&can("tasks"))it.push(["warn","tasks",appr,t("attn_tasks")]);
+  if(unans&&mods.includes("msgs")&&ME.role=="ceo")it.push(["warn","msgs",unans,t("attn_msgs")]);
+  const att=`<div class="card"><h2>${t("attn")}</h2>${it.length?`<div class="attn">${it.map(([cl,m,k,l])=>`<button type="button" class="${cl}" ${goAttr(m)}><b>${k}</b><span>${l}</span></button>`).join("")}</div>`:`<div class="attn"><span class="pill ok">${ic("check",14)} ${t("attn_none")}</span></div>`}</div>`;
+  const ord=mods.includes("factory")?`<div class="card"><h2>${t("ord_prog")}</h2>${O.orders.slice(0,5).map(o=>{const p=Math.round(o[3]/o[2]*100);return`<div class="row"><span>${esc(o[0])} · ${esc(o[1])}</span><b>${p}%</b></div>${bar(p,p>=100?"ok":"")}`}).join("")}</div>`:"";
+  return`${scSeg()}<div class="grid g4 kp">${kpi(`${t("rev")} · <span class="nw">${t("y1")}</span>`,f(c[0].rev),t("bn"))}${kpi(`${t("rev")} · <span class="nw">${t("y3")}</span>`,f(c[2].rev),t("bn"))}${kpi(`${t("op")} · <span class="nw">${t("y1")}</span>`,f(c[0].op),t("bn"),c[0].op<0?"bad":"ok")}${kpi(`${t("op")} · <span class="nw">${t("y3")}</span>`,f(c[2].op),t("bn"),c[2].op<0?"bad":"ok")}</div>
+  <div class="grid g2"><div class="card"><h2>${t("rev")}, ${t("bn")}</h2>${barChart(c.map(x=>x.rev),YL)}</div><div class="card"><h2>${t("op")}, ${t("bn")}</h2>${barChart(c.map(x=>x.op),YL)}</div></div>
+  <div class="grid ${ord?"g2":""}">${att}${ord}</div>
+  <div class="row" style="border:0"><p class="note" style="margin:0">${t("demo")}</p>${can("reset")?`<button type="button" class="btn g sm" data-act="reset-ask">${t("reset")}</button>`:""}</div>`},
+
+finance(){
+  const ed=can("finance"),dis=ed?"":"disabled";
+  return`${ed?"":roBanner()}${scSeg()}<div id="fk">${finKpis()}</div>
+  <div class="grid g2"><div class="card"><h2>${t("price")}</h2><div class="row" style="border:0"><span class="lbl">UZS</span><b id="pv" style="font-size:20px">${n(CFG.price)}</b></div><input type="range" id="pr" data-inp="price" min="3240" max="4140" step="60" value="${CFG.price}" aria-label="${t("price")}" ${dis}>
+  <div class="row" style="border:0;margin-top:12px"><span class="lbl">${t("vol")}</span><b id="vv" style="font-size:20px">${f(CFG.vol,1)}</b></div><input type="range" id="vo" data-inp="vol" min="2" max="8" step="0.1" value="${CFG.vol}" aria-label="${t("vol")}" ${dis}></div>
+  <div class="card"><h2>${t("be")}</h2><div id="fo">${finChart()}</div></div></div>
+  <div class="card"><h2>${t("proj")}</h2><div class="tw" id="ft">${finTable()}</div></div>
+  <div class="card" style="margin-top:14px"><h2>${t("bud")}</h2>${BUD.map((b,i)=>`<div class="row" style="border:0;padding-bottom:3px"><span>${t("b"+i)}</span><b>${f(b,1)} ${t("bn")}</b></div>${bar(b/BUD[0]*100)}`).join("")}</div>`},
+
+growth(){
+  const ed=can("kpi"),tl=[[1,2],[3,3],[4,4],[5,6],[7,9],[10,12]];
+  return`${ed?"":roBanner()}<div class="grid g2"><div class="card"><h2>${t("qs")}</h2>${barChart(QS,["I","II","III","IV"],1)}</div><div class="card"><h2>${t("outl")}</h2>${barChart(OUT.map(o=>o[1]),OUT.map(o=>o[0]+" "+t("mo")),0)}</div></div>
+  <div class="card"><h2>${t("kpi")}</h2><div class="tw"><table><tr><th></th><th class="num">${t("tgt")}</th><th>${t("act")}</th><th style="min-width:170px"></th></tr>${KT.map((k,i)=>{const a=O.kpi[i],p=a===""||a===null?null:a/k*100;
+    return`<tr><td>${t("k"+i)}</td><td class="num">${Number.isInteger(k)?n(k):k}</td><td><input class="in" type="number" min="0" step="any" data-chg="kpi" data-i="${i}" value="${a}" aria-label="${t("k"+i)}" ${ed?"":"disabled"}></td><td>${p===null?"":`<span class="pill ${p>=100?"ok":p>=70?"warn":"bad"}">${Math.round(p)}% · ${t(p>=100?"ds":p>=70?"dp":"db")}</span>`}</td></tr>`}).join("")}</table></div></div>
+  <div class="grid g2" style="margin-top:14px"><div class="card"><h2>${t("tlt")}</h2>${tl.map((r,i)=>`<div style="margin-bottom:10px"><div class="lbl">${t("tl"+i)}</div><div class="tl">${Array.from({length:12},(_,m)=>`<i class="${m+1>=r[0]&&m+1<=r[1]?"on":""}"></i>`).join("")}</div></div>`).join("")}</div>
+  <div class="card"><h2>${t("segt")}</h2><div class="tw"><table>${[0,1,2,3].map(i=>`<tr><td>${t("g"+i)}</td><td>${["Frost, Berry 0,33–0,5 L","Citrus, Zero","1,0 L PET, 6-pack","Zero"][i]}</td><td>${pill(t(i<2?"pm":"ps"),i<2?"ok":"mute")}</td></tr>`).join("")}</table></div></div></div>`},
+
+hr(){
+  const ed=can("hr"),dis=ed?"":"disabled",tot=POS.reduce((a,p,i)=>a+p*O.sal[i],0),all=POS.reduce((a,p)=>a+p,0),fil=O.filled.reduce((a,v)=>a+v,0),opn=Math.max(0,all-fil);
+  return`${ed?"":roBanner()}<div class="grid g4 kp">${kpi(t("hc"),all)}${kpi(t("vac"),opn,"",opn?"warn":"ok")}${kpi(t("payr"),f(tot,1))}${kpi(t("shr"),Math.round(tot/200*100)+"%")}</div>
+  <div class="card"><div class="tw"><table><tr><th>${t("pos")}</th><th class="num">${t("cnt")}</th><th>${t("fil")}</th><th>${t("opn")}</th><th>${t("sal")}</th><th class="num">${t("sum")}</th></tr>${POS.map((p,i)=>{const fv=O.filled[i]||0,ov=Math.max(0,p-fv);
+    return`<tr><td>${t("p"+i)}</td><td class="num">${p}</td><td><input class="in" type="number" min="0" max="${p}" step="1" data-chg="fil" data-i="${i}" value="${fv}" aria-label="${t("fil")} ${t("p"+i)}" ${dis}></td><td>${pill(ov,ov?"warn":"ok")}</td><td><input class="in" type="number" min="0" step="any" data-chg="sal" data-i="${i}" value="${O.sal[i]}" aria-label="${t("sal")} ${t("p"+i)}" ${dis}></td><td class="num">${f(p*O.sal[i],1)}</td></tr>`}).join("")}</table></div></div>
+  <h2 class="h2">${t("cand")}</h2><div class="card"><div class="tw"><table><tr><th>${t("nm")}</th><th>${t("pos")}</th><th>${t("iv")}</th><th>${t("status")}</th></tr>${O.cands.map((c,i)=>`<tr><td><b>${esc(c.n)}</b></td><td>${t("p"+c.p)}</td><td><input class="in" type="datetime-local" data-chg="cd" data-i="${i}" value="${esc(c.d)}" aria-label="${t("iv")}" ${dis}></td><td><select class="in" data-chg="cs" data-i="${i}" aria-label="${t("status")}" ${dis}>${[0,1,2,3,4].map(k=>`<option value="${k}" ${c.s==k?"selected":""}>${t("cs"+k)}</option>`).join("")}</select></td></tr>`).join("")}</table></div></div>
+  ${ed?`<form class="card" style="margin-top:14px" data-form="addc"><div class="f-grid"><label class="fld">${t("nm")}<input class="in" type="text" id="cn" required></label><label class="fld">${t("pos")}<select class="in" id="cp">${POS.map((p,i)=>`<option value="${i}">${t("p"+i)}</option>`).join("")}</select></label><label class="fld">${t("iv")}<input class="in" type="datetime-local" id="cd"></label><button class="btn" type="submit">${ic("plus",16)}${t("addc")}</button></div></form>`:""}`},
+
+msgs(){
+  const r=ME.role,ceo=r=="ceo",lst=O.msgs.map((m,i)=>({m,i})).filter(({m})=>ceo||m.to==r||(m.to=="all"&&r!="emp"));
+  const log=ceo?DB.log.slice(-25):DB.log.filter(l=>l.u==ME.username).slice(-12);
+  return`${ceo?`<form class="card" data-form="send" style="margin-bottom:14px"><h2>${t("newm")}</h2><div class="f-grid" style="margin-bottom:10px"><label class="fld">${t("mm_to")}<select class="in" id="mto"><option value="all">${t("mm_all")}</option>${RCP.map(k=>`<option value="${k}">${t(k)}</option>`).join("")}</select></label><label class="fld">${t("mm_k0")} / ${t("mm_k1")}<select class="in" id="mk"><option value="0">${t("mm_k0")}</option><option value="1">${t("mm_k1")}</option></select></label><label class="fld">${t("tp_oth")}<select class="in" id="mtp">${TOP.map(k=>`<option value="${k}">${t("tp_"+k)}</option>`).join("")}</select></label><label class="fld">${t("due")}<input class="in" type="date" id="mdue" value="${today()}"></label></div><textarea class="in" id="mt" rows="3" placeholder="${t("ph")}" aria-label="${t("newm")}" required></textarea><div style="margin-top:10px"><button type="submit" class="btn">${t("send")}</button></div></form>`:""}
+  ${lst.length?lst.map(({m,i})=>{const rs=m.r||[],canR=!ceo&&!rs.some(x=>x.w==r);
+    return`<div class="card msg"><div class="row" style="border:0;padding-top:0"><b>${t("ceo")} → ${m.to=="all"?t("mm_all"):t(m.to)}</b>${pill(t(rs.length?"rep":"wait"),rs.length?"ok":"warn")}</div><div class="ctl" style="margin-bottom:8px">${pill(t("tp_"+m.tp))}${m.k?pill(`${t("mm_k1")}${m.due?" · "+esc(m.due):""}`,"bad"):""}</div><div>${esc(m.def?t("defMsg"):m.t)}</div><div class="lbl">${m.ts}</div>
+    ${rs.map(x=>`<div class="reply"><b>${esc(x.u||t(x.w))} → ${t("ceo")}</b><div>${esc(x.t)}</div><div class="lbl">${x.ts}</div></div>`).join("")}
+    ${canR?`<form data-form="reply" data-i="${i}" style="margin-top:10px"><textarea class="in" id="ra${i}" rows="2" placeholder="${t("mm_r")}" aria-label="${t("mm_r")}" required></textarea><div style="margin-top:8px"><button type="submit" class="btn sm">${t("sendr")}</button></div></form>`:""}</div>`}).join(""):`<div class="card"><span class="lbl">${t("no_msgs")}</span></div>`}
+  <h2 class="h2">${t("logt")}</h2><div class="card"><div class="tw"><table><tr><th>${t("when")}</th><th>${t("who")}</th><th>${t("actn")}</th></tr>${log.slice().reverse().map(l=>`<tr><td class="lbl">${l.ts}</td><td>${esc(l.n||"—")} <span class="lbl">${l.w?t(l.w):""}</span></td><td>${t(l.k)}${l.det?` — <b>${esc(l.det)}</b>`:""}</td></tr>`).join("")||`<tr><td colspan="3" class="lbl">${t("nodata")}</td></tr>`}</table></div></div>`},
+
+ideas(){
+  const rk=RK.map((s,i)=>`<div class="row" style="border:0;padding-bottom:3px"><span>${t("r"+i)}</span>${pill(s+" / 25",s>=15?"bad":s>=12?"warn":"")}</div>${bar(s/25*100,s>=15?"bad":s>=12?"warn":"")}`).join("");
+  const li=(arr,p)=>arr.map((a,i)=>[i,a[0]/a[1],a]).sort((x,y)=>y[1]-x[1]).map(([i,v,a])=>`<div class="row"><span>${t(p+i)}<br><span class="lbl">${t("ratio")}: ${a[0]} / ${a[1]}</span></span>${pill(f(v,1),v>=2?"ok":"")}</div>`).join("");
+  return`<div class="card"><h2>${t("risk")}</h2>${rk}</div><div class="grid g2" style="margin-top:14px"><div class="card"><h2>${t("bi")}</h2>${li(BI,"i")}</div><div class="card"><h2>${t("ai")}</h2>${li(AI,"u")}</div></div>`},
+
+factory(){
+  const ed=can("factory"),hasLow=O.inv.some(i=>i[0]<i[1]);
+  const lines=["1","2"].map(l=>{const o=O.orders.find(x=>x[4]==l&&x[3]<x[2]),p=o?Math.round(o[3]/o[2]*100):0;
+    return`<div class="card"><div class="line-c"><span class="dot ${o?"on":""}"></span><div style="flex:1"><b>${t("line")} ${l}</b><div class="lbl">${o?`${esc(o[0])} · ${esc(o[1])}`:t("line_idle")}</div></div>${pill(t(o?"line_running":"line_idle"),o?"ok":"mute")}</div>${o?`<div style="margin-top:10px">${bar(p)}<div class="lbl" style="margin-top:3px">${n(o[3])} / ${n(o[2])} · ${p}%</div></div>`:""}</div>`}).join("");
+  return`${hasLow?`<div class="banner bad">${ic("alert",18)}${t("lowWarn")}</div>`:""}
+  <h2 class="h2" style="margin-top:0">${t("line_status")}</h2><div class="grid g2">${lines}</div>
+  ${ed?batchForm():""}
+  <div class="card"><div class="tw"><table><tr><th>${t("order")}</th><th>${t("product")}</th><th>${t("line")}</th><th class="num">${t("planned")}</th><th class="num">${t("actual")}</th><th style="min-width:120px">${t("done")}</th></tr>${O.orders.map(o=>{const c=Math.round(o[3]/o[2]*100);return`<tr><td><b>${esc(o[0])}</b></td><td>${esc(o[1])}</td><td>${esc(o[4])}</td><td class="num">${n(o[2])}</td><td class="num">${n(o[3])}</td><td>${bar(c,c>=100?"ok":"")}<span class="lbl">${c}%</span></td></tr>`}).join("")}</table></div></div>
+  <div class="card" style="margin-top:14px"><div class="tw"><table><tr><th>${t("item")}</th><th class="num">${t("have")}</th><th class="num">${t("min")}</th><th>${t("status")}</th>${ed?`<th>${t("restock")}</th>`:""}</tr>${O.inv.map((i,k)=>`<tr><td>${t("n"+k)}</td><td class="num"><b>${q(i[0])}</b></td><td class="num">${q(i[1])}</td><td>${pill(i[0]<i[1]?t("lowS"):t("okS"),i[0]<i[1]?"bad":"ok")}</td>${ed?`<td><div class="ctl"><input class="in" type="number" min="1" step="any" id="rs${k}" placeholder="+" aria-label="${t("restock")} ${t("n"+k)}"><button type="button" class="btn g sm" data-act="restock" data-i="${k}">${ic("plus",14)}</button></div></td>`:""}</tr>`).join("")}</table></div></div>
+  <div class="card" style="margin-top:14px"><h2>${t("prod_h")}</h2><div class="tw"><table><tr><th>${t("product")}</th>${[0,1,2,3,4,5,6].map(k=>`<th class="num">${t("n"+k).replace(/ \(.*\)/,"")}</th>`).join("")}</tr>${PRODS.map(p=>`<tr><td>${p.name}</td>${p.bom.map(v=>`<td class="num">${v?q(v):"—"}</td>`).join("")}</tr>`).join("")}</table></div></div>`},
+
+quality(){
+  const ed=can("qc"),mgr=can("factory");
+  return`${ed?"":`<div class="banner">${ic("eye",18)}${t("rolenote")}</div>`}
+  ${O.batches.map((b,bi)=>{const[st,cl]=bstat(b),y=((b.qty-b.rej)/b.qty*100).toFixed(1),all=b.c.every(x=>x==1);
+    return`<div class="card" style="margin-bottom:14px"><div class="row" style="border:0;padding-top:0"><b>${esc(b.id)}</b>${pill(t(st),cl)}</div>
+    <div class="lbl">${esc(b.p)} · ${t("line")} ${esc(b.line)} · ${n(b.qty)} ${t("made")} · ${t("rej")}: ${ed&&!b.rel?`<input class="in" type="number" min="0" max="${b.qty}" step="1" data-chg="brej" data-i="${bi}" value="${b.rej}" style="width:90px;min-height:28px" aria-label="${t("rej")}">`:n(b.rej)} · ${t("yield")} ${y}%</div>
+    ${b.rel&&b.relAt?`<div class="lbl" style="margin-top:4px">${ic("check",13)} ${esc(b.relBy)} · ${b.relAt}</div>`:""}
+    <div style="margin-top:8px">${b.c.map((v,ci)=>{const sp=getSpec(b,ci),mv=b.m&&b.m[ci]!=null?b.m[ci]:"",vc=["warn","ok","bad"][v],vt=t(["pending","pass","fail"][v]);
+      if(sp)return`<div class="chk-row"><span>${t("c"+ci)} <span class="lbl">(${t("norml")}: ${sp[0]}–${sp[1]})</span></span><span class="ctl">${b.rel?`<b>${mv!==""?mv:"—"}</b>`:`<input class="in" type="number" step="0.1" data-chg="qm" data-b="${bi}" data-c="${ci}" value="${mv}" placeholder="${t("val")}" style="width:100px" aria-label="${t("c"+ci)}" ${ed?"":"disabled"}>`}${pill(vt,vc)}</span></div>`;
+      return`<div class="chk-row"><span>${t("c"+ci)}</span><span class="ctl">${b.rel?pill(vt,vc):[0,1,2].map(k=>`<button type="button" class="btn sm ${v==k?"":"g"}" ${ed?"":"disabled"} data-act="qc" data-b="${bi}" data-c="${ci}" data-v="${k}">${t(["pending","pass","fail"][k])}</button>`).join("")}</span></div>`}).join("")}</div>
+    ${b.rel?"":`<div class="ctl" style="margin-top:12px"><button type="button" class="btn" ${ed&&all?"":"disabled"} data-act="release" data-i="${bi}">${ic("quality",16)}${t("release")}</button>${mgr&&b.used?`<button type="button" class="btn b" data-act="cxb" data-i="${bi}">${t("cxb")}</button>`:""}</div>`}
+    <p class="note">${t("spec")}</p></div>`}).join("")}`},
+
+books(){
+  const ed=can("books"),bal=a=>{let d=0,c=0;O.ledger.forEach(e=>{if(e.dr==a[0])d+=e.amt;if(e.cr==a[0])c+=e.amt});return a[2]?a[3]+c-d:a[3]+d-c},
+    tA=ACC.filter(a=>!a[2]).reduce((x,a)=>x+bal(a),0),tP=ACC.filter(a=>a[2]).reduce((x,a)=>x+bal(a),0),ok=Math.abs(tA-tP)<.001,
+    opt=ACC.map(a=>`<option value="${a[0]}">${a[0]} · ${t(a[1])}</option>`).join(""),pay=POS.reduce((x,p,i)=>x+p*O.sal[i],0);
+  return`${ed?"":`<div class="banner">${ic("eye",18)}${t("bk_ro")}</div>`}
+  <div class="card"><div class="row" style="border:0;padding-top:0"><h2 style="margin:0">${t("bk_coa")}</h2>${pill(t(ok?"bk_eq":"bk_ne"),ok?"ok":"bad")}</div><div class="tw"><table><tr><th>№</th><th></th><th></th><th class="num">${t("bk_amt")}</th></tr>${ACC.map(a=>`<tr><td>${a[0]}</td><td>${t(a[1])}</td><td>${pill(t(a[2]?"bk_p":"bk_a"),"mute")}</td><td class="num"><b>${f(bal(a),1)}</b></td></tr>`).join("")}<tr><td colspan="3"><b>${t("bk_a")} / ${t("bk_p")}</b></td><td class="num"><b>${f(tA,1)} / ${f(tP,1)}</b></td></tr></table></div></div>
+  ${ed?`<form class="card" style="margin-top:14px" data-form="post"><h2>${t("bk_post")}</h2><div class="f-grid"><label class="fld">${t("bk_dr")}<select class="in" id="jd">${opt}</select></label><label class="fld">${t("bk_cr")}<select class="in" id="jc">${opt}</select></label><label class="fld">${t("bk_amt")}<input class="in" type="number" step="any" min="0" id="ja" required style="width:100%"></label><label class="fld">${t("bk_nt")}<input class="in" type="text" id="jn"></label></div><div class="ctl" style="margin-top:12px"><button class="btn" type="submit">${t("bk_post")}</button><button type="button" class="btn g" data-act="payroll" data-v="0">${t("bk_pay")} · ${f(pay,1)}</button><button type="button" class="btn g" data-act="payroll" data-v="1">${t("bk_paid")}</button></div></form>`:""}
+  <div class="card" style="margin-top:14px"><h2>${t("bk_jr")}</h2><div class="tw"><table>${O.ledger.slice(-12).reverse().map(e=>`<tr><td class="lbl">${e.ts}</td><td>${t("bk_dr")} ${e.dr}</td><td>${t("bk_cr")} ${e.cr}</td><td class="num"><b>${f(e.amt,1)}</b></td><td>${esc(e.n)}</td></tr>`).join("")||`<tr><td class="lbl">${t("nodata")}</td></tr>`}</table></div></div>
+  <div class="card" style="margin-top:14px"><h2>${t("bk_docs")}</h2>${ed?`<form data-form="doc" class="f-grid" style="margin-bottom:12px"><label class="fld">${t("dtype")}<select class="in" id="dt">${[0,1,2,3].map(k=>`<option value="${k}">${t("bk_d"+k)}</option>`).join("")}</select></label><label class="fld">${t("bk_no")}<input class="in" type="text" id="dn" required></label><label class="fld">${t("bk_amt")}<input class="in" type="number" step="any" id="dm" style="width:100%"></label><button class="btn" type="submit">${t("bk_add")}</button></form>`:""}<div class="tw"><table>${O.docs.slice(-12).reverse().map(x=>`<tr><td class="lbl">${x.ts}</td><td>${t("bk_d"+x.k)}</td><td>${esc(x.no)}</td><td class="num"><b>${f(x.amt,1)}</b></td></tr>`).join("")||`<tr><td class="lbl">${t("nodata")}</td></tr>`}</table></div></div>`},
+
+tasks(){
+  const mgr=can("tasks"),rows=O.tasks.map((k,i)=>({k,i})).filter(({k})=>UI.tFilter==="all"||(UI.tFilter==="open"&&k.st<4)||(UI.tFilter==="done"&&k.st==4));
+  return`${mgr?`<form class="card" data-form="addt" style="margin-bottom:14px"><h2>${t("newt")}</h2><div class="f-grid"><label class="fld" style="grid-column:span 2">${t("task")}<input class="in" type="text" id="tt" placeholder="${t("tph")}" required></label><label class="fld">${t("owner")}<select class="in" id="tw">${["w0","w1","qc","stat","hr","acc"].map(w=>`<option value="${w}">${t(w)}</option>`).join("")}</select></label><label class="fld">${t("due")}<input class="in" type="date" id="td" value="${today()}"></label><label class="fld">${t("prio")}<select class="in" id="tp"><option value="0">${t("norm")}</option><option value="1">${t("prio")}</option></select></label><button class="btn" type="submit">${ic("plus",16)}${t("addt")}</button></div></form>`:""}
+  <div class="seg" style="margin-bottom:12px">${[["all","all"],["open","dp"],["done","ds"]].map(([k,l])=>`<button type="button" class="${UI.tFilter===k?"on":""}" data-act="tf" data-k="${k}">${t(l)}</button>`).join("")}</div>
+  <div class="card"><div class="tw"><table><tr><th>${t("task")}</th><th>${t("owner")}</th><th>${t("due")}</th><th>${t("status")}</th><th></th></tr>${rows.map(({k,i})=>{const nx=k.st+1,show=nx<5,ok=show&&(nx==4?mgr:!mgr);
+    return`<tr><td>${k.pr?`<span class="pill bad" style="margin-right:6px">!</span>`:""}${k.title?esc(k.title):t("t"+k.tk)}</td><td>${t(k.w)}</td><td>${k.due?esc(k.due):t(k.d)}</td><td>${pill(t("ts"+k.st),k.st==4?"ok":k.st==3?"warn":"")}</td><td><div class="ctl">${show?`<button type="button" class="btn g sm" ${ok?"":"disabled"} data-act="task" data-i="${i}">${t("a"+nx)}</button>`:""}${k.st==3&&mgr?`<button type="button" class="btn b sm" data-act="trej" data-i="${i}">${t("rejBtn")}</button>`:""}</div></td></tr>`}).join("")||`<tr><td colspan="5" class="lbl">${t("nodata")}</td></tr>`}</table></div></div>`}
+};
+
+function batchForm(){return`<form class="card" style="margin:14px 0" data-form="newb"><h2>${t("newb")}</h2><div class="f-grid"><label class="fld">${t("product")}<select class="in" id="bp" data-inp="bom">${PRODS.map((p,i)=>`<option value="${i}">${p.name}</option>`).join("")}</select></label><label class="fld">${t("line")}<select class="in" id="bl"><option value="1">${t("line")} 1</option><option value="2" selected>${t("line")} 2</option></select></label><label class="fld">${t("qty")}<input class="in" type="number" id="bq" min="100" step="100" value="5000" data-inp="bom" style="width:100%"></label><label class="fld">${t("rej")}<input class="in" type="number" id="br" min="0" step="10" value="0" style="width:100%"></label><button class="btn" id="bgo" type="submit">${t("openb")}</button></div><div class="lbl" style="margin-top:12px">${t("bom_preview")}</div><div class="bom" id="bomp">${bomHTML(0,5000)}</div></form>`}
+function bomHTML(pi,qty){const pr=PRODS[pi];return pr.bom.map((v,i)=>{const u=v*qty/1000,left=O.inv[i][0]-u;return`<div class="${left<0?"short":""}">${t("n"+i)}<b>−${q(u)}</b><span class="lbl" style="color:inherit">${q(O.inv[i][0])} → ${q(left)} ${left<0?"":t("bom_left")}</span></div>`}).join("")}
+
+/* ================= shell, login, lock, modals ================= */
+function appHTML(){
+  const mods=rolesMods(),cur=UI.tab;
+  const nav=mods.map(m=>{const bd=m=="factory"&&O.inv.some(i=>i[0]<i[1])?`<span class="badge" aria-hidden="true">!</span>`:"";return`<button type="button" class="nav-i ${m==cur?"on":""}" data-act="nav" data-tab="${m}" ${m==cur?'aria-current="page"':""}>${ic(m)}<span>${t(m)}</span>${bd}</button>`}).join("");
+  const bn=mods.length<=5?mods:mods.slice(0,4),moreOn=mods.length>5&&!bn.includes(cur);
+  const bnav=bn.map(m=>`<button type="button" class="${m==cur?"on":""}" data-act="nav" data-tab="${m}">${ic(m,22)}<span>${t(m)}</span></button>`).join("")+(mods.length>5?`<button type="button" class="${moreOn?"on":""}" data-act="more">${ic("more",22)}<span>${t("more")}</span></button>`:"");
+  return`<div class="app"><aside class="side"><div class="logo">${mark(40)}<div><b>PEAK</b><small>FACTORY OS</small></div></div><nav aria-label="Menu">${nav}</nav>
+  <div class="side-u"><div class="ctl" style="flex-wrap:nowrap"><div class="av">${esc(ini(ME.fullName))}</div><div style="min-width:0"><div class="nm">${esc(ME.fullName)}</div><div class="rl">${t(ME.role)}</div></div></div>
+  <div class="ctl"><button type="button" class="btn sm" data-act="profile" title="${t("profile")}">${ic("user",16)}</button><button type="button" class="btn sm" data-act="lock" title="${t("lock_now")}">${ic("lock",16)}</button><button type="button" class="btn sm" data-act="signout" title="${t("sign_out")}">${ic("logout",16)}</button></div></div></aside>
+  <div class="main"><header class="top"><div class="logo">${mark(32)}<div><b>PEAK</b><small>FACTORY OS</small></div></div><h1>${t(cur)}</h1>
+  <div class="ctl">${langSeg()}<button type="button" class="icon-btn" data-act="theme" aria-label="${t("theme")}">${ic(document.documentElement.dataset.theme=="dark"?"sun":"moon",18)}</button><button type="button" class="icon-btn" data-act="profile" aria-label="${t("profile")}">${ic("user",18)}</button></div></header>
+  <main class="page" id="view" tabindex="-1" aria-label="${t(cur)}"><h1 class="sr">${t(cur)}</h1>${V[cur]()}</main></div></div><nav class="bnav" aria-label="Menu">${bnav}</nav>`}
+const langSeg=(lg="")=>`<div class="seg ${lg}" role="group" aria-label="Language">${["UZ","EN","RU"].map((l,i)=>`<button type="button" class="${i==L?"on":""}" data-act="lang" data-i="${i}">${l}</button>`).join("")}</div>`;
+
+function loginHTML(){
+  const demo=SEED_USERS.map(([u,nm,r,p])=>`<button type="button" data-act="fill" data-u="${u}" data-p="${p}"><b>${t(r)}</b><small>${u}</small></button>`).join("");
+  return`<div class="login"><section class="l-art"><div class="logo">${mark(44)}<div><b style="font-size:20px">PEAK</b><small>FACTORY OS</small></div></div>
+  <svg class="mt" viewBox="0 0 800 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="m1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7AD6FB" stop-opacity=".55"/><stop offset="1" stop-color="#7AD6FB" stop-opacity="0"/></linearGradient><linearGradient id="m2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><path d="M0 400V250l110-90 70 60 120-150 150 190 90-80 130 120 130-100V400z" fill="url(#m2)"/><path d="M0 400V320l140-120 90 80 150-210 160 230 100-90 160 140V400z" fill="url(#m1)"/><path d="m380 70 34 48-22-8-12 18-12-18-22 8z" fill="#fff" opacity=".85"/></svg>
+  <div><h2>${t("art_h")}</h2><p>${t("art_p")}</p><div class="l-feat"><span>${t("finance")}</span><span>${t("factory")}</span><span>${t("quality")}</span><span>${t("books")}</span><span>${t("hr")}</span><span>${t("tasks")}</span></div></div><div></div></section>
+  <section class="l-form"><div class="l-top">${langSeg()}<button type="button" class="icon-btn" data-act="theme" aria-label="${t("theme")}">${ic(document.documentElement.dataset.theme=="dark"?"sun":"moon",18)}</button></div>
+  <div class="l-card"><h1>${t("login_title")}</h1><p class="sub">${t("app_subtitle")}</p>
+  <form data-form="login" autocomplete="on">${UI.loginErr?`<div class="err" role="alert">${ic("alert",18)}${t(UI.loginErr)}</div>`:""}
+  <label class="fld">${t("username")}<input class="in" id="lu" name="username" value="${esc(UI.lastUser||"")}" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+  <label class="fld">${t("password")}<span class="pw"><input class="in" id="lp" name="password" type="password" autocomplete="current-password" required><button type="button" data-act="togglepw" aria-label="${t("password")}">${ic("eye",18)}</button></span></label>
+  <label class="chk"><input type="checkbox" id="lr"> ${t("remember_session")}</label>
+  <button class="btn wide" type="submit" style="min-height:44px">${t("sign_in")}</button></form>
+  <div class="demo-t">${t("demo_accounts")}</div><div class="demo">${demo}</div></div></section></div>`}
+
+function lockHTML(){
+  return`<div class="lock" role="dialog" aria-modal="true" aria-label="${t("session_locked")}"><div class="card"><div style="display:grid;place-items:center;margin-bottom:10px">${mark(52)}</div><h2 style="font-size:22px;margin-bottom:4px">${t("session_locked")}</h2><p style="margin:0 0 4px"><b style="color:#fff">${esc(ME.fullName)}</b> · ${t(ME.role)}</p><p style="margin:0 0 18px;font-size:14px">${t("session_timeout_desc")}</p>
+  ${UI.lockErr?`<div class="err" role="alert" style="margin-bottom:12px;justify-content:center">${t(UI.lockErr)}</div>`:""}
+  ${ME.pin?`<input class="in pin" id="lkpin" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••" aria-label="${t("enter_pin")}" data-inp="pin"><p style="font-size:13px;margin:8px 0 14px">${t("enter_pin")}</p><p style="font-size:13px;margin:0 0 8px">${t("or_password")}</p>`:""}
+  <form data-form="unlock" style="display:flex;flex-direction:column;gap:10px"><input class="in" type="password" id="lkpw" autocomplete="current-password" placeholder="${t("password")}" aria-label="${t("password")}" ${ME.pin?"":"required"}><button class="btn wide" type="submit" style="background:var(--ice);color:#06202F">${t("unlock")}</button></form>
+  <button type="button" class="btn g wide" data-act="signout" style="margin-top:10px">${t("sign_out")}</button></div></div>`}
+
+function profileHTML(){
+  const u=ME,tm=[1,5,15,30,0];
+  return`<div class="md wide" role="dialog" aria-modal="true" aria-label="${t("profile")}"><div class="md-h"><h2>${t("profile")}</h2><button type="button" class="icon-btn" data-act="closemodal" aria-label="${t("close")}">${ic("x",18)}</button></div>
+  <div class="sec"><div class="ctl" style="flex-wrap:nowrap"><div class="av" style="width:46px;height:46px;font-size:17px">${esc(ini(u.fullName))}</div><div><b style="font-size:17px">${esc(u.fullName)}</b><div class="lbl">${esc(u.username)} · ${t(u.role)}</div></div></div></div>
+  <div class="sec"><h3>${t("change_password")}</h3><form data-form="pwd"><div class="f-grid"><label class="fld">${t("current_password")}<input class="in" type="password" id="pw0" autocomplete="current-password" required></label><label class="fld">${t("new_password")}<input class="in" type="password" id="pw1" autocomplete="new-password" required></label><label class="fld">${t("confirm_password")}<input class="in" type="password" id="pw2" autocomplete="new-password" required></label><button class="btn" type="submit">${t("change_password")}</button></div></form></div>
+  <div class="sec"><h3>${t("timeout_setting")}</h3><select class="in" data-chg="lockmin" aria-label="${t("timeout_setting")}">${tm.map(m=>`<option value="${m}" ${u.lockMin==m?"selected":""}>${m?m+" "+t("minutes"):t("never")}</option>`).join("")}</select></div>
+  <div class="sec"><h3>${t("pin_title")} ${u.pin?pill(t("active"),"ok"):""}</h3><form data-form="pin" class="ctl"><input class="in" id="pinv" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="0000" style="width:110px" aria-label="${t("set_pin")}"><button class="btn" type="submit">${t("set_pin")}</button>${u.pin?`<button type="button" class="btn g" data-act="pinrm">${t("pin_remove")}</button>`:""}</form></div>
+  <div class="sec"><h3>${t("data_h")}</h3><div class="ctl"><button type="button" class="btn g" data-act="export">${ic("download",16)}${t("export_data")}</button>${can("reset")?`<label class="btn g" style="cursor:pointer">${ic("upload",16)}${t("import_data")}<input type="file" accept="application/json,.json" data-chg="import" class="sr"></label>`:""}</div></div>
+  ${can("users")?usersHTML():""}</div>`}
+function usersHTML(){
+  return`<div class="sec"><h3>${t("user_mgmt")}</h3><div class="tw"><table><tr><th>${t("username")}</th><th>${t("full_name")}</th><th>${t("role")}</th><th>${t("status")}</th><th>${t("reset_pwd")}</th></tr>${DB.users.map((x,i)=>`<tr><td><b>${esc(x.username)}</b></td><td>${esc(x.fullName)}</td><td>${t(x.role)}</td><td><button type="button" class="pill ${x.active?"ok":"bad"}" data-act="utoggle" data-i="${i}" ${x.username==ME.username?"disabled":""} title="${t(x.active?"disable":"enable")}">${t(x.active?"active":"inactive")}</button></td><td><div class="ctl" style="flex-wrap:nowrap"><input class="in" type="password" id="rp${i}" placeholder="${t("new_password")}" autocomplete="new-password" style="width:130px;min-height:32px"><button type="button" class="btn g sm" data-act="ureset" data-i="${i}">OK</button></div></td></tr>`).join("")}</table></div>
+  <form data-form="adduser" style="margin-top:14px"><h3 style="font-size:14px;margin-bottom:8px">${t("add_user")}</h3><div class="f-grid"><label class="fld">${t("username")}<input class="in" id="nu" autocapitalize="none" required></label><label class="fld">${t("full_name")}<input class="in" id="nn" required></label><label class="fld">${t("role")}<select class="in" id="nr">${ROLE_KEYS.map(r=>`<option value="${r}">${t(r)}</option>`).join("")}</select></label><label class="fld">${t("password")}<input class="in" type="password" id="np" autocomplete="new-password" required></label><button class="btn" type="submit">${ic("plus",16)}${t("add_user")}</button></div></form></div>`}
+function moreHTML(){
+  const mods=rolesMods();
+  return`<div class="md" role="dialog" aria-modal="true" aria-label="${t("more")}"><div class="md-h"><h2>${t("more")}</h2><button type="button" class="icon-btn" data-act="closemodal" aria-label="${t("close")}">${ic("x",18)}</button></div>
+  <div class="stack" style="display:flex;flex-direction:column;gap:6px">${mods.map(m=>`<button type="button" class="btn g" style="justify-content:flex-start;min-height:46px" data-act="nav" data-tab="${m}">${ic(m)}${t(m)}</button>`).join("")}
+  <button type="button" class="btn g" style="justify-content:flex-start;min-height:46px" data-act="lock">${ic("lock")}${t("lock_now")}</button><button type="button" class="btn g" style="justify-content:flex-start;min-height:46px" data-act="signout">${ic("logout")}${t("sign_out")}</button></div></div>`}
+
+/* ================= render / modal / toast ================= */
+function render(keep=true){
+  const y=window.scrollY,lg=$("#login"),ap=$("#app"),lk=$("#lock");
+  document.documentElement.lang=LG[L];
+  if(!ME){lg.hidden=false;ap.hidden=true;ap.innerHTML="";lk.innerHTML="";lg.innerHTML=loginHTML();document.title="PEAK FACTORY OS";if(UI.loginErr)$("#lp")&&$("#lp").focus();return}
+  lg.hidden=true;lg.innerHTML="";
+  const mods=rolesMods();if(!mods.includes(UI.tab))UI.tab=mods[0];
+  if(LOCKED){ap.hidden=true;ap.innerHTML="";lk.innerHTML=lockHTML();setTimeout(()=>{const e=$("#lkpin")||$("#lkpw");e&&e.focus()},30);return}
+  lk.innerHTML="";ap.hidden=false;ap.innerHTML=appHTML();UI.anim=false;document.title=`${t(UI.tab)} · PEAK FACTORY OS`;
+  window.scrollTo(0,keep?y:0)}
+function openModal(html){const m=$("#modal");m.innerHTML=`<div class="ov">${html}</div>`;const fe=m.querySelector("input:not([type=file]),select,button.btn");fe&&fe.focus()}
+function closeModal(){$("#modal").innerHTML=""}
+let toastT;function toast(msg){const e=$("#toast");e.textContent=msg;e.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove("show"),2800)}
+function setTab(tab,push){if(!rolesMods().includes(tab))return;UI.tab=tab;UI.anim=true;if(push){try{history.pushState(null,"","#/"+tab)}catch(e){location.hash="/"+tab}}render(false)}
+
+/* ================= session ================= */
+function lockNow(){LOCKED=true;setLockFlag(true);UI.lockErr="";closeModal();render()}
+function unlockOk(){LOCKED=false;setLockFlag(false);UI.lockErr="";fails=0;lastAct=Date.now();render()}
+function lockFail(msg){fails++;if(fails>=5){fails=0;ACT.signout();return}UI.lockErr=msg;render()}
+["pointerdown","keydown","touchstart","scroll"].forEach(ev=>addEventListener(ev,()=>{lastAct=Date.now()},{passive:true,capture:true}));
+setInterval(()=>{if(!ME||LOCKED)return;const m=+ME.lockMin;if(m>0&&Date.now()-lastAct>m*60000)lockNow()},5000);
+
+/* ================= actions ================= */
+const ACT={
+  nav(el){closeModal();setTab(el.dataset.tab,true)},
+  lang(el){L=+el.dataset.i;DB.prefs.lang=L;save();closeModal();render()},
+  theme(){const r=document.documentElement,nt=r.dataset.theme=="dark"?"light":"dark";r.dataset.theme=nt;DB.prefs.theme=nt;save();render()},
+  sc(el){CFG.sc=+el.dataset.i;save();render()},
+  fill(el){const u=$("#lu"),p=$("#lp");u.value=el.dataset.u;p.value=el.dataset.p;p.focus()},
+  togglepw(el){const i=$("#lp"),s=i.type=="password";i.type=s?"text":"password";el.innerHTML=ic(s?"eyeoff":"eye",18)},
+  signout(){if(ME)A("l_logout",ME.username);save();ME=null;LOCKED=false;setLockFlag(false);setSes(null);closeModal();UI.loginErr="";render()},
+  lock(){lockNow()},
+  profile(){openModal(profileHTML())},
+  more(){openModal(moreHTML())},
+  closemodal(){closeModal()},
+  "reset-ask"(){if(!can("reset"))return;openModal(`<div class="md" role="alertdialog" aria-modal="true"><div class="md-h"><h2>${t("reset")}</h2></div><p style="margin:0 0 18px">${t("reset_confirm")}</p><div class="ctl"><button type="button" class="btn b" data-act="reset-do">${t("confirm")}</button><button type="button" class="btn g" data-act="closemodal">${t("cancel")}</button></div></div>`)},
+  "reset-do"(){if(!can("reset"))return;DB.ops=defaultOps();O=DB.ops;Object.assign(CFG,{sc:1,price:3600,vol:3.6});A("l_reset");save();closeModal();toast(t("l_reset"));render()},
+  tf(el){UI.tFilter=el.dataset.k;render()},
+  task(el){const k=O.tasks[+el.dataset.i],mgr=can("tasks");if(!k)return;const nx=k.st+1;if(nx>=5||(nx==4?!mgr:mgr))return;k.st=nx;save();render()},
+  trej(el){if(!can("tasks"))return;const k=O.tasks[+el.dataset.i];if(!k)return;k.st=2;A("l5");save();render()},
+  qc(el){if(!can("qc"))return;const b=O.batches[+el.dataset.b];if(!b||b.rel)return;b.c[+el.dataset.c]=+el.dataset.v;save();render()},
+  release(el){if(!can("qc"))return;const b=O.batches[+el.dataset.i];if(!b||b.rel||!b.c.every(x=>x==1))return;b.rel=1;b.relBy=`${ME.fullName} (${t(ME.role)})`;b.relAt=nowS();A("l2",b.id);save();toast(`${t("s0")}: ${b.id}`);render()},
+  cxb(el){if(!can("factory"))return;const i=+el.dataset.i,b=O.batches[i];if(!b||b.rel||!b.used)return;b.used.forEach((u,k)=>{O.inv[k][0]=+(O.inv[k][0]+u).toFixed(1)});O.orders=O.orders.filter(o=>o[0]!==b.po);O.batches.splice(i,1);A("l8",b.id);save();toast(t("l8"));render()},
+  restock(el){if(!can("factory"))return;const k=+el.dataset.i,a=+($("#rs"+k).value);if(!(a>0))return;O.inv[k][0]=+(O.inv[k][0]+a).toFixed(1);A("l7",`${t("n"+k)} +${a}`);save();toast(t("l7"));render()},
+  payroll(el){if(!can("books"))return;const am=POS.reduce((x,p,i)=>x+p*O.sal[i],0),acc=el.dataset.v=="0";O.ledger.push({ts:nowS(),dr:acc?"9430":"6710",cr:acc?"6710":"5110",amt:am,n:t("tp_pay")});A("l9",t("tp_pay"));save();toast(t("l9"));render()},
+  export(){const blob=new Blob([JSON.stringify({app:"peak-factory-os",v:1,exported:nowS(),ops:O,cfg:CFG,log:DB.log},null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=`peak-factory-os-${today()}.json`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1500)},
+  pinrm(){ME.pin=null;save();toast(t("pin_removed"));openModal(profileHTML())},
+  utoggle(el){if(!can("users"))return;const u=DB.users[+el.dataset.i];if(!u||u.username==ME.username)return;u.active=!u.active;A("l_user",`${u.username}: ${t(u.active?"active":"inactive")}`);save();toast(t("user_upd"));openModal(profileHTML())},
+  ureset(el){if(!can("users"))return;const i=+el.dataset.i,u=DB.users[i],v=$("#rp"+i).value;if(!u)return;if(v.length<6){toast(t("password_short"));return}u.salt=rnd();u.hash=hashPw(v,u.salt);A("l_user",`${u.username}: ${t("reset_pwd")}`);save();toast(t("password_updated"));openModal(profileHTML())}
+};
+
+const FORM={
+  login(){
+    const u=$("#lu").value.trim().toLowerCase(),p=$("#lp").value,rem=$("#lr").checked;UI.lastUser=u;
+    if(Date.now()<blockedUntil){UI.loginErr="too_many";return render()}
+    const user=DB.users.find(x=>x.username==u);
+    if(!user||hashPw(p,user.salt)!==user.hash){fails++;if(fails>=5){blockedUntil=Date.now()+30000;fails=0;UI.loginErr="too_many"}else UI.loginErr="invalid_creds";return render()}
+    if(!user.active){UI.loginErr="account_disabled";return render()}
+    fails=0;UI.loginErr="";UI.lastUser="";ME=user;setSes(u,rem);LOCKED=false;setLockFlag(false);lastAct=Date.now();A("l_login",u);save();
+    const h=location.hash.slice(2);setTab(rolesMods().includes(h)?h:rolesMods()[0],true);history.replaceState&&0},
+  unlock(){const p=$("#lkpw").value;if(!p)return;if(hashPw(p,ME.salt)===ME.hash)unlockOk();else lockFail("invalid_creds")},
+  addc(){if(!can("hr"))return;const x=$("#cn").value.trim();if(!x)return;O.cands.push({n:x,p:+$("#cp").value,d:$("#cd").value,s:0});A("l3",x);save();toast(t("l3"));render()},
+  send(){if(!can("exec"))return;const x=$("#mt").value.trim();if(!x)return;O.msgs.unshift({def:0,to:$("#mto").value,tp:$("#mtp").value,k:+$("#mk").value,due:$("#mdue").value,t:x,ts:nowS(),r:[]});A("l0");save();toast(t("l0"));render()},
+  reply(fm){const i=+fm.dataset.i,m=O.msgs[i],x=$("#ra"+i).value.trim();if(!m||!x||ME.role=="ceo")return;if(!(m.to==ME.role||(m.to=="all"&&ME.role!="emp")))return;(m.r=m.r||[]).push({w:ME.role,u:ME.fullName,t:x,ts:nowS()});A("l1");save();toast(t("l1"));render()},
+  post(){if(!can("books"))return;const dr=$("#jd").value,cr=$("#jc").value,am=+$("#ja").value;if(dr==cr||!(am>0))return;O.ledger.push({ts:nowS(),dr,cr,amt:am,n:$("#jn").value.trim()});A("l9",`${dr}/${cr}`);save();toast(t("l9"));render()},
+  doc(){if(!can("books"))return;const no=$("#dn").value.trim();if(!no)return;O.docs.push({ts:nowS(),k:+$("#dt").value,no,amt:+$("#dm").value||0});A("l10",no);save();toast(t("l10"));render()},
+  addt(){if(!can("tasks"))return;const x=$("#tt").value.trim();if(!x)return;O.tasks.unshift({title:x,w:$("#tw").value,due:$("#td").value,st:0,pr:+$("#tp").value});A("l4",x);save();toast(t("l4"));render()},
+  newb(){
+    if(!can("factory"))return;
+    const pr=PRODS[+$("#bp").value],ln=$("#bl").value,qty=Math.max(100,Math.round(+$("#bq").value||0)),rej=clamp(Math.round(+$("#br").value||0),0,qty),dt=today().replace(/-/g,"");
+    const used=pr.bom.map(p=>+(p*qty/1000).toFixed(1)),sh=used.findIndex((u,i)=>u>O.inv[i][0]);
+    if(sh>=0){toast(`${t("short")}: ${t("n"+sh)}`);return}
+    const pre=`PEAK-${pr.code}-${dt}-`,mx=O.batches.filter(b=>b.id.startsWith(pre)).reduce((m,b)=>Math.max(m,+b.id.slice(pre.length)||0),0),id=pre+String(mx+1).padStart(3,"0"),
+      po=`PO-${O.orders.reduce((m,o)=>Math.max(m,+String(o[0]).slice(3)||0),2040)+1}`;
+    used.forEach((u,i)=>{O.inv[i][0]=+(O.inv[i][0]-u).toFixed(1)});
+    O.orders.unshift([po,pr.name,qty,qty,ln]);
+    O.batches.unshift({id,p:pr.name,line:ln,qty,rej,c:[0,0,0,0,0,0],m:[null,null,null,null,null,null],rel:0,relBy:"",relAt:"",po,used});
+    A("l6",id);save();toast(t("l6"));render()},
+  pwd(){
+    const a=$("#pw0").value,b=$("#pw1").value,c=$("#pw2").value;
+    if(hashPw(a,ME.salt)!==ME.hash){toast(t("wrong_current"));return}
+    if(b.length<6){toast(t("password_short"));return}
+    if(b!==c){toast(t("password_mismatch"));return}
+    ME.salt=rnd();ME.hash=hashPw(b,ME.salt);A("l_pwd");save();toast(t("password_updated"));openModal(profileHTML())},
+  pin(){const v=$("#pinv").value.trim();if(!/^\d{4}$/.test(v)){toast(t("pin_bad"));return}const salt=rnd();ME.pin={salt,hash:hashPw(v,salt)};save();toast(t("pin_saved"));openModal(profileHTML())},
+  adduser(){
+    if(!can("users"))return;
+    const u=$("#nu").value.trim().toLowerCase(),nm=$("#nn").value.trim(),r=$("#nr").value,p=$("#np").value;
+    if(!/^[a-z0-9._-]{3,}$/.test(u)||!nm||DB.users.some(x=>x.username==u)){toast(t("user_exists"));return}
+    if(p.length<6){toast(t("password_short"));return}
+    DB.users.push(mkUser(u,nm,r,p));A("l_user",u);save();toast(t("user_created"));openModal(profileHTML())}
+};
+
+const CHG={
+  kpi(el){if(!can("kpi"))return;O.kpi[+el.dataset.i]=el.value===""?"":Math.max(0,+el.value);save();render()},
+  sal(el){if(!can("hr"))return;O.sal[+el.dataset.i]=Math.max(0,+el.value||0);save();render()},
+  fil(el){if(!can("hr"))return;const i=+el.dataset.i;O.filled[i]=clamp(Math.round(+el.value||0),0,POS[i]);save();render()},
+  cs(el){if(!can("hr"))return;const c=O.cands[+el.dataset.i],prev=c.s,nv=+el.value;c.s=nv;
+    if(nv===4&&prev!==4&&O.filled[c.p]<POS[c.p])O.filled[c.p]++;else if(prev===4&&nv!==4&&O.filled[c.p]>0)O.filled[c.p]--;save();render()},
+  cd(el){if(!can("hr"))return;O.cands[+el.dataset.i].d=el.value;save()},
+  brej(el){if(!can("qc"))return;const b=O.batches[+el.dataset.i];if(!b||b.rel)return;b.rej=clamp(Math.round(+el.value||0),0,b.qty);save();render()},
+  qm(el){if(!can("qc"))return;const b=O.batches[+el.dataset.b],ci=+el.dataset.c;if(!b||b.rel)return;
+    if(el.value===""){b.m[ci]=null;b.c[ci]=0}else{const v=+el.value,sp=getSpec(b,ci);b.m[ci]=v;b.c[ci]=(v>=sp[0]&&v<=sp[1])?1:2}save();render()},
+  lockmin(el){ME.lockMin=+el.value;save();toast(t("timeout_setting")+": "+(+el.value?el.value+" "+t("minutes"):t("never")))},
+  import(el){
+    if(!can("reset"))return;const file=el.files&&el.files[0];if(!file)return;const fr=new FileReader();
+    fr.onload=()=>{try{const d=JSON.parse(fr.result);if(!d||!d.ops||!Array.isArray(d.ops.orders)||!Array.isArray(d.ops.batches)||!Array.isArray(d.ops.inv))throw 0;
+      DB.ops=Object.assign(defaultOps(),d.ops);O=DB.ops;if(d.cfg)Object.assign(CFG,{sc:+d.cfg.sc||0,price:+d.cfg.price||3600,vol:+d.cfg.vol||3.6});A("l_import");save();closeModal();toast(t("imported"));render()}catch(e){toast(t("import_err"))}};
+    fr.readAsText(file)}
+};
+
+const INP={
+  price(el){if(!can("finance"))return;CFG.price=+el.value;finLive()},
+  vol(el){if(!can("finance"))return;CFG.vol=+el.value;finLive()},
+  bom(){const pi=+$("#bp").value,qty=Math.max(0,+$("#bq").value||0);$("#bomp").innerHTML=bomHTML(pi,qty);$("#bgo").disabled=PRODS[pi].bom.some((v,i)=>v*qty/1000>O.inv[i][0])},
+  pin(el){el.value=el.value.replace(/\D/g,"").slice(0,4);if(el.value.length==4){if(ME.pin&&hashPw(el.value,ME.pin.salt)===ME.pin.hash)unlockOk();else lockFail("invalid_pin")}}
+};
+function finLive(){$("#pv").textContent=n(CFG.price);$("#vv").textContent=f(CFG.vol,1);$("#fk").innerHTML=finKpis();$("#fo").innerHTML=finChart();$("#ft").innerHTML=finTable();save()}
+
+/* ================= events ================= */
+document.addEventListener("click",e=>{
+  if(e.target.classList&&e.target.classList.contains("ov")){closeModal();return}
+  const el=e.target.closest("[data-act]");if(!el||el.disabled)return;const fn=ACT[el.dataset.act];if(fn)fn(el,e)});
+document.addEventListener("change",e=>{const el=e.target,fn=el.dataset&&CHG[el.dataset.chg];if(fn)fn(el,e)});
+document.addEventListener("input",e=>{const el=e.target,fn=el.dataset&&INP[el.dataset.inp];if(fn)fn(el,e)});
+document.addEventListener("submit",e=>{const fm=e.target.closest("[data-form]");if(!fm)return;e.preventDefault();const fn=FORM[fm.dataset.form];if(fn)fn(fm)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#modal").firstChild&&!LOCKED)closeModal()});
+const onHash=()=>{if(!ME||LOCKED)return;const h=location.hash.slice(2);if(rolesMods().includes(h)&&h!==UI.tab){UI.tab=h;render(false)}};
+addEventListener("hashchange",onHash);addEventListener("popstate",onHash);
+
+/* ================= init ================= */
+(function init(){
+  const s=getSes();
+  if(s){const u=DB.users.find(x=>x.username==s.u&&x.active);if(u){ME=u;try{LOCKED=sessionStorage.getItem(LKEY)=="1"}catch(e){}}}
+  const h=location.hash.slice(2),mods=ME?rolesMods():[];UI.tab=mods.includes(h)?h:(mods[0]||"home");
+  UI.anim=true;render(false)})();
+</script>
+</body>
+</html>
