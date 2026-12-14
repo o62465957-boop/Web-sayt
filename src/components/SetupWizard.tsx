@@ -7,23 +7,23 @@ import { MountainLineArt, PeakIcon, PeakLogoMark } from './Icons.tsx';
 
 export function SetupWizard({ onComplete }: { onComplete: (user: UserProfile) => void }) {
   const { lang, setLang, theme, setTheme } = useUiStore();
-  const [fullName, setFullName] = useState('Abduraxatov Ozodbek');
-  const [username, setUsername] = useState('ozodbek');
-  const [email, setEmail] = useState('ozodbek@peak.uz');
+  const [fullName, setFullName] = useState('');
+  const [username, setUsername] = useState('');
+  const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [quickPin, setQuickPin] = useState('');
   const [showPass, setShowPass] = useState(false);
 
-  const [createTeam, setCreateTeam] = useState(true);
-  const [accName, setAccName] = useState('Boypoʻlatov Jasur');
-  const [accUser, setAccUser] = useState('jasur');
+  const [createTeam, setCreateTeam] = useState(false);
+  const [accName, setAccName] = useState('');
+  const [accUser, setAccUser] = useState('');
   const [accPass, setAccPass] = useState('');
 
-  const [statName, setStatName] = useState('Mingboyev Sardor');
-  const [statUser, setStatUser] = useState('sardor');
+  const [statName, setStatName] = useState('');
+  const [statUser, setStatUser] = useState('');
   const [statPass, setStatPass] = useState('');
 
-  const [seedDemo, setSeedDemo] = useState(true);
+  const [seedDemo, setSeedDemo] = useState(false);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
 
@@ -213,7 +213,6 @@ export function SetupWizard({ onComplete }: { onComplete: (user: UserProfile) =>
                       minLength={8}
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
-                      placeholder="Peak2026"
                       className="h-10 w-full rounded-lg border border-[#D6E4EE] bg-white pl-3 pr-9 text-sm font-semibold text-[#0E2433] dark:border-[#1C3D53] dark:bg-[#0E2535] dark:text-[#E8F1F7]"
                     />
                     <button

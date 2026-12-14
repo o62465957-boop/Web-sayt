@@ -75,7 +75,7 @@ export const I18N: DictMap = {
   use_login_code_tab: ['Kirish kodi', 'Access code', 'Код доступа'],
   use_totp_tab: ['2FA kod', '2FA code', 'Код 2FA'],
   totp_code: ['Authenticator kodi (6 raqam) yoki zaxira kod', 'Authenticator code (6 digits) or recovery code', 'Код из приложения (6 цифр) или резервный код'],
-  pass_min12: ['Kamida 8 ta belgi: harf va kamida bitta raqam yoki belgi (masalan: Peak2026)', 'At least 8 characters with letters and a number/symbol (e.g. Peak2026)', 'Минимум 8 символов: буквы и хотя бы одна цифра или символ (напр. Peak2026)'],
+  pass_min12: ['Kamida 8 ta belgi: harf va kamida bitta raqam yoki belgi', 'At least 8 characters with letters and a number or symbol', 'Минимум 8 символов: буквы и хотя бы одна цифра или символ'],
   pass_strength: ['Kod ishonchliligi', 'Code strength', 'Надёжность кода'],
   pass_breached: ['Bu kod juda oddiy yoki tarqalgan roʻyxatda bor', 'This code is too common or breached', 'Этот код слишком простой или скомпрометирован'],
   art_h: ['Zavod boshqaruvi bir joyda', 'Run the whole factory in real time', 'Весь завод в реальном времени'],

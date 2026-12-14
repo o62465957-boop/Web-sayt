@@ -67,21 +67,17 @@ const DEFAULT_DEPT_BY_ROLE: Record<string, (typeof DEPARTMENTS)[number]> = {
   emp: 'factory',
 };
 
-const STAFF_PRESETS: {
-  fullName: string;
-  username: string;
-  email: string;
+const ROLE_PRESETS: {
   roleKey: string;
   department: (typeof DEPARTMENTS)[number];
-  badgeUz: string;
 }[] = [
-  { fullName: 'Abduraxatov Ozodbek', username: 'ozodbek', email: 'ozodbek@peak.uz', roleKey: 'ceo', department: 'management', badgeUz: 'Direktor' },
-  { fullName: 'Boypoʻlatov Jasur', username: 'jasur', email: 'jasur@peak.uz', roleKey: 'acc', department: 'accounting', badgeUz: 'Buxgalteriya' },
-  { fullName: 'Mingboyev Sardor', username: 'sardor', email: 'sardor@peak.uz', roleKey: 'stat', department: 'statistics', badgeUz: 'Statistika' },
-  { fullName: 'Operatsion menejer', username: 'ops_manager', email: 'ops@peak.uz', roleKey: 'ops', department: 'operations', badgeUz: 'Operatsiyalar' },
-  { fullName: 'Kadrlar (HR)', username: 'hr_manager', email: 'hr@peak.uz', roleKey: 'hr', department: 'hr', badgeUz: 'HR' },
-  { fullName: 'Sifat nazorati (QC)', username: 'qc_lab', email: 'qc@peak.uz', roleKey: 'qc', department: 'quality', badgeUz: 'Sifat lab' },
-  { fullName: 'Zavod xodimi', username: 'xodim_1', email: 'xodim1@peak.uz', roleKey: 'emp', department: 'factory', badgeUz: 'Sex' },
+  { roleKey: 'ceo', department: 'management' },
+  { roleKey: 'acc', department: 'accounting' },
+  { roleKey: 'ops', department: 'operations' },
+  { roleKey: 'hr', department: 'hr' },
+  { roleKey: 'qc', department: 'quality' },
+  { roleKey: 'stat', department: 'statistics' },
+  { roleKey: 'emp', department: 'factory' },
 ];
 
 export function AdminAuditModule({ user }: { user: UserProfile }) {
@@ -307,10 +303,10 @@ export function AdminAuditModule({ user }: { user: UserProfile }) {
     return tr(key === 'hr' ? 'hr_role' : key, lang);
   };
 
-  const applyPreset = (p: (typeof STAFF_PRESETS)[number]) => {
-    setDirName(p.fullName);
-    setDirUser(p.username);
-    setDirEmail(p.email);
+  const applyPreset = (p: (typeof ROLE_PRESETS)[number]) => {
+    setDirName('');
+    setDirUser('');
+    setDirEmail('');
     setDirRole(p.roleKey);
     setDirDept(p.department);
   };
@@ -332,23 +328,20 @@ export function AdminAuditModule({ user }: { user: UserProfile }) {
         <div className="rounded-xl border border-[#D6E4EE] bg-white p-5 dark:border-[#1C3D53] dark:bg-[#0E2535]">
           <h2 className="text-sm font-extrabold text-[#0B3C5D] dark:text-[#4FC3F7]">{tr('admin_direct_add', lang)}</h2>
 
-          {/* Quick Role & Named Employee Presets */}
+          {/* Quick role presets */}
           <div className="mt-3">
             <div className="mb-1.5 text-[11px] font-bold text-[#5B7183] dark:text-[#92AAB9]">
               {tr('admin_presets_title', lang)}
             </div>
             <div className="flex flex-wrap gap-1.5">
-              {STAFF_PRESETS.map((p) => (
+              {ROLE_PRESETS.map((p) => (
                 <button
-                  key={p.username}
+                  key={p.roleKey}
                   type="button"
                   onClick={() => applyPreset(p)}
                   className="inline-flex items-center gap-1.5 rounded-lg border border-[#D6E4EE] bg-[#F3F8FB] px-2.5 py-1.5 text-[11px] font-bold text-[#0B3C5D] transition hover:border-[#4FC3F7] hover:bg-[#E1EEF6] dark:border-[#1C3D53] dark:bg-[#0A1D2B] dark:text-[#E8F1F7] dark:hover:border-[#4FC3F7]"
                 >
-                  <span>{p.fullName}</span>
-                  <span className="rounded bg-white px-1.5 py-0.5 text-[10px] font-semibold text-[#5B7183] dark:bg-[#0E2535] dark:text-[#92AAB9]">
-                    {p.badgeUz}
-                  </span>
+                  <span>{roleLabelByKey(p.roleKey)}</span>
                 </button>
               ))}
             </div>

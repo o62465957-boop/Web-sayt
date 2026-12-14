@@ -219,7 +219,6 @@ export function LoginPage({
                   required
                   autoFocus
                   autoComplete="username"
-                  placeholder="director / ozodbek / jasur / sardor"
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
                   className="mt-1 h-11 w-full rounded-lg border border-[#D6E4EE] bg-white px-3 text-sm font-semibold text-[#0E2433] dark:border-[#1C3D53] dark:bg-[#0A1D2B] dark:text-[#E8F1F7]"
